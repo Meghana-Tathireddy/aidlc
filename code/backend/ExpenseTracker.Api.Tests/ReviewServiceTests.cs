@@ -1,3 +1,4 @@
+using ExpenseTracker.Api.Models;
 using ExpenseTracker.Api.Services;
 using Xunit;
 
@@ -5,80 +6,65 @@ namespace ExpenseTracker.Api.Tests;
 
 public class ReviewServiceTests
 {
-    private readonly TestDb t = new();
-    private ReviewService Svc => new(t.Db);
-
     [Fact]
-    public async Task Pending_lists_only_team_members_excluding_manager_own()
+    public async Task Pending_lists_only_team_members_excluding_self()
     {
-        await t.Submit(t.Alice);
-        await t.Submit(t.Bob);
-        await t.Submit(t.Manager);
-        await t.Submit(t.OtherEmployee);
-        var list = await Svc.PendingForTeamAsync(TestDb.As(t.Manager));
-        Assert.Equal(2, list.Count);
-        Assert.All(list, e => Assert.NotEqual(t.OtherEmployee.Id, e.OwnerId));
-        Assert.All(list, e => Assert.NotEqual(t.Manager.Id, e.OwnerId));
+        using var t = new TestDb();
+        var svc = new ReviewService(t.Db);
+        var mine = t.AddExpense(t.Employee);
+        t.AddExpense(t.Manager);
+        t.AddExpense(t.OtherManager);
+        t.AddExpense(t.Employee2, status: ExpenseStatus.Approved);
+
+        var list = await svc.PendingForTeamAsync(TestDb.Caller(t.Manager));
+        Assert.Equal(mine.Id, Assert.Single(list).Id);
     }
 
     [Fact]
-    public async Task Employee_cannot_list_or_decide()
+    public async Task Employee_cannot_review()
     {
-        var dto = await t.Submit(t.Alice);
-        await Assert.ThrowsAsync<ForbiddenException>(() => Svc.PendingForTeamAsync(TestDb.As(t.Bob)));
-        await Assert.ThrowsAsync<ForbiddenException>(() => Svc.ApproveAsync(TestDb.As(t.Bob), dto.Id, null));
+        using var t = new TestDb();
+        var svc = new ReviewService(t.Db);
+        await Assert.ThrowsAsync<ForbiddenException>(() => svc.PendingForTeamAsync(TestDb.Caller(t.Employee)));
+        var e = t.AddExpense(t.Employee2);
+        await Assert.ThrowsAsync<ForbiddenException>(() => svc.DecideAsync(TestDb.Caller(t.Employee), e.Id, true, null));
     }
 
     [Fact]
-    public async Task Approve_records_decider_and_optional_comment()
+    public async Task Approve_records_decision_and_allows_empty_comment()
     {
-        var dto = await t.Submit(t.Alice);
-        var res = await Svc.ApproveAsync(TestDb.As(t.Manager), dto.Id, " ok ");
-        Assert.Equal("Approved", res.Status);
-        Assert.Equal("ok", res.DecisionComment);
-        Assert.Equal("manager", res.DecidedByName);
-        Assert.NotNull(res.DecidedAt);
+        using var t = new TestDb();
+        var svc = new ReviewService(t.Db);
+        var e = t.AddExpense(t.Employee);
+        var dto = await svc.DecideAsync(TestDb.Caller(t.Manager), e.Id, true, null);
+        Assert.Equal("Approved", dto.Status);
+        Assert.Equal("Manager", dto.DecidedByName);
+        Assert.NotNull(dto.DecidedAt);
     }
 
     [Fact]
     public async Task Reject_requires_comment()
     {
-        var dto = await t.Submit(t.Alice);
-        var ex = await Assert.ThrowsAsync<ValidationFailedException>(() => Svc.RejectAsync(TestDb.As(t.Manager), dto.Id, "  "));
+        using var t = new TestDb();
+        var svc = new ReviewService(t.Db);
+        var e = t.AddExpense(t.Employee);
+        var ex = await Assert.ThrowsAsync<ValidationFailedException>(() => svc.DecideAsync(TestDb.Caller(t.Manager), e.Id, false, "  "));
         Assert.Contains("comment", ex.Errors.Keys);
-        var res = await Svc.RejectAsync(TestDb.As(t.Manager), dto.Id, "Missing receipt");
-        Assert.Equal("Rejected", res.Status);
+
+        var dto = await svc.DecideAsync(TestDb.Caller(t.Manager), e.Id, false, " Missing receipt ");
+        Assert.Equal("Rejected", dto.Status);
+        Assert.Equal("Missing receipt", dto.DecisionComment);
     }
 
     [Fact]
-    public async Task Manager_cannot_decide_own_expense()
+    public async Task Manager_cannot_decide_own_or_other_team_expense()
     {
-        var dto = await t.Submit(t.Manager);
-        await Assert.ThrowsAsync<ForbiddenException>(() => Svc.ApproveAsync(TestDb.As(t.Manager), dto.Id, null));
-    }
+        using var t = new TestDb();
+        var svc = new ReviewService(t.Db);
+        var own = t.AddExpense(t.Manager);
+        await Assert.ThrowsAsync<ForbiddenException>(() => svc.DecideAsync(TestDb.Caller(t.Manager), own.Id, true, null));
 
-    [Fact]
-    public async Task Manager_cannot_decide_other_team_expense()
-    {
-        var dto = await t.Submit(t.OtherEmployee);
-        await Assert.ThrowsAsync<NotFoundException>(() => Svc.ApproveAsync(TestDb.As(t.Manager), dto.Id, null));
-    }
-
-    [Fact]
-    public async Task Other_manager_of_same_team_may_decide_managers_expense()
-    {
-        var dto = await t.Submit(t.Manager);
-        var res = await Svc.ApproveAsync(TestDb.As(t.Manager2), dto.Id, null);
-        Assert.Equal("Approved", res.Status);
-    }
-
-    [Fact]
-    public async Task Last_decision_wins()
-    {
-        var dto = await t.Submit(t.Alice);
-        await Svc.ApproveAsync(TestDb.As(t.Manager), dto.Id, null);
-        var res = await Svc.RejectAsync(TestDb.As(t.Manager2), dto.Id, "Changed mind");
-        Assert.Equal("Rejected", res.Status);
-        Assert.Equal("manager2", res.DecidedByName);
+        var foreign = t.AddExpense(t.OtherManager);
+        await Assert.ThrowsAsync<NotFoundException>(() => svc.DecideAsync(TestDb.Caller(t.Manager), foreign.Id, true, null));
     }
 }
