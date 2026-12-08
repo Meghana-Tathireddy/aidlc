@@ -1,0 +1,91 @@
+name: aidlc-verify
+
+on:
+  push:
+    branches: ['aidlc/expense_tracker']
+    paths: ['artifacts/verify/.aidlc-run-verify']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ---------- Backend: restore + compile gate ----------
+      - name: Backend - restore
+        run: |
+          dotnet restore code/backend/ExpenseTracker.Api/ExpenseTracker.Api.csproj
+          dotnet restore code/backend/ExpenseTracker.Api.Tests/ExpenseTracker.Api.Tests.csproj
+
+      - name: Backend - compile gate
+        run: |
+          dotnet build code/backend/ExpenseTracker.Api/ExpenseTracker.Api.csproj -c Release --no-restore
+          dotnet build code/backend/ExpenseTracker.Api.Tests/ExpenseTracker.Api.Tests.csproj -c Release --no-restore
+
+      # ---------- Frontend: install + compile gate ----------
+      - name: Frontend - install
+        working-directory: code/frontend
+        run: |
+          npm install
+          npm install --no-save @vitest/coverage-v8@^2.0.5
+
+      - name: Frontend - compile gate (tsc + vite build)
+        working-directory: code/frontend
+        run: |
+          npx tsc --noEmit
+          npm run build
+
+      # ---------- Backend unit tests (xUnit) ----------
+      - name: Backend - unit tests with coverage
+        run: |
+          mkdir -p ${{ github.workspace }}/artifacts/verify/coverage/backend
+          dotnet test code/backend/ExpenseTracker.Api.Tests/ExpenseTracker.Api.Tests.csproj -c Release --no-build \
+            --logger "console;verbosity=normal" \
+            --logger "trx;LogFileName=test-results-backend.trx" \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ${{ github.workspace }}/TestResults \
+            -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=cobertura,json
+
+      # ---------- Frontend unit tests (Vitest) ----------
+      - name: Frontend - unit tests with coverage
+        working-directory: code/frontend
+        run: |
+          mkdir -p ${{ github.workspace }}/artifacts/verify/coverage/frontend
+          npx vitest run \
+            --reporter=default --reporter=junit \
+            --outputFile.junit=${{ github.workspace }}/artifacts/verify/test-results.xml \
+            --coverage.enabled --coverage.provider=v8 \
+            --coverage.reportsDirectory=${{ github.workspace }}/artifacts/verify/coverage/frontend \
+            --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=html
+
+      - name: Collect backend results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          cp ${{ github.workspace }}/TestResults/test-results-backend.trx artifacts/verify/test-results-backend.trx || true
+          for ext in cobertura.xml json; do
+            f=$(find ${{ github.workspace }}/TestResults -name "coverage.$ext" | head -n 1)
+            if [ -n "$f" ]; then cp "$f" artifacts/verify/coverage/backend/coverage.$ext; fi
+          done
+
+      - name: Commit coverage artifacts back to branch
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          git config user.email "aidlc-ci@pipeline"
+          git config user.name "AIDLC CI"
+          git add artifacts/verify/
+          git commit -m "ci: publish verify artifacts [skip ci]" || echo "Nothing to commit"
+          git push origin "HEAD:${{ github.ref_name }}"
