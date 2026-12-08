@@ -1,10 +1,8 @@
 using System.Text;
 using ExpenseTracker.Api.Data;
 using ExpenseTracker.Api.Middleware;
-using ExpenseTracker.Api.Models;
 using ExpenseTracker.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
@@ -16,17 +14,23 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 var jwtKey = builder.Configuration["Jwt:Key"];
 if (string.IsNullOrWhiteSpace(jwtKey) || jwtKey.Length < 32)
-    throw new InvalidOperationException("Jwt:Key must be configured with at least 32 characters.");
+    throw new InvalidOperationException("Jwt:Key must be configured and at least 32 characters.");
 
 builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
-builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ExpenseService>();
 builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<SummaryService>();
 
-builder.Services
-    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(o => o.InvalidModelStateResponseFactory = ctx =>
+    {
+        var errors = ctx.ModelState.Where(kv => kv.Value!.Errors.Count > 0)
+            .ToDictionary(kv => kv.Key, kv => kv.Value!.Errors.Select(e => "Invalid value.").ToArray());
+        throw new ValidationFailedException(errors.Count > 0 ? errors : new Dictionary<string, string[]> { ["request"] = new[] { "Invalid request body." } });
+    });
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(o =>
     {
         o.MapInboundClaims = false;
@@ -40,28 +44,23 @@ builder.Services
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromMinutes(1),
-            NameClaimType = "name",
-            RoleClaimType = "role"
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role,
+            NameClaimType = System.Security.Claims.ClaimTypes.Name
         };
     });
 builder.Services.AddAuthorization();
-builder.Services.AddControllers();
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
 app.UseMiddleware<ErrorHandlingMiddleware>();
 
-if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
-{
-    using var scope = app.Services.CreateScope();
-    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
-}
-
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 {
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await DbSeeder.SeedAsync(db, scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>());
+    await db.Database.MigrateAsync();
+    if (app.Environment.IsDevelopment()) await DbSeeder.SeedAsync(db);
 }
 
 app.UseDefaultFiles();
@@ -69,10 +68,20 @@ app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
+app.MapHealthChecks("/health");
 app.MapControllers();
-app.Map("/api/{**rest}", (HttpContext _) => Results.Problem(statusCode: 404, title: "Not found")).AllowAnonymous();
-app.MapFallbackToFile("index.html");
+// SPA fallback for client-side routes; unknown /api paths stay 404.
+app.MapFallback(ctx =>
+{
+    if (ctx.Request.Path.StartsWithSegments("/api"))
+    {
+        ctx.Response.StatusCode = StatusCodes.Status404NotFound;
+        return Task.CompletedTask;
+    }
+    ctx.Response.ContentType = "text/html";
+    var index = Path.Combine(app.Environment.WebRootPath ?? "", "index.html");
+    return File.Exists(index) ? ctx.Response.SendFileAsync(index) : Task.Run(() => ctx.Response.StatusCode = 404);
+});
 
 app.Run();
 
