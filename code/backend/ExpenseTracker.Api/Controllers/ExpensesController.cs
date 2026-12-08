@@ -1,0 +1,40 @@
+using ExpenseTracker.Api.Models;
+using ExpenseTracker.Api.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ExpenseTracker.Api.Controllers;
+
+[ApiController]
+[Authorize]
+[Route("api/expenses")]
+public class ExpensesController(ExpenseService expenses, SummaryService summary) : ControllerBase
+{
+    private CurrentUser Me => CurrentUserAccessor.From(User);
+
+    [HttpGet]
+    public async Task<ActionResult<List<ExpenseDto>>> List([FromQuery] string? status) =>
+        Ok(await expenses.ListAsync(Me, status));
+
+    [HttpPost]
+    public async Task<ActionResult<ExpenseDto>> Create(ExpenseRequest request)
+    {
+        var dto = await expenses.CreateAsync(Me, request);
+        return Created($"/api/expenses/{dto.Id}", dto);
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult<ExpenseDto>> Update(Guid id, ExpenseRequest request) =>
+        Ok(await expenses.UpdateAsync(Me, id, request));
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id)
+    {
+        await expenses.DeleteAsync(Me, id);
+        return NoContent();
+    }
+
+    [HttpGet("summary")]
+    public async Task<ActionResult<MonthlySummaryDto>> Summary([FromQuery] string? month) =>
+        Ok(await summary.MonthlyAsync(Me, month));
+}
