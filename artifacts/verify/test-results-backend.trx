@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="195ccf4c-f01e-4c77-8b28-c39f97856868" name="@runnervm5g69j 2026-12-08 12:04:32" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T12:04:32.5713521+00:00" queuing="2026-12-08T12:04:32.5713522+00:00" start="2026-12-08T12:04:21.3403492+00:00" finish="2026-12-08T12:04:33.7864041+00:00" />
+  <TestSettings name="default" id="02de54e7-1105-4b74-a477-87b5041f6c53">
+    <Deployment runDeploymentRoot="_runnervm5g69j_2026-12-08_12_04_32" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="552f0bc8-afac-479f-9c41-e80dc08e270f" testId="4c5a83c3-989f-18cb-dc6a-2579f0fa286a" testName="ExpenseTracker.Api.Tests.ReviewServiceTests.Reject_requires_comment" computerName="runnervm5g69j" duration="00:00:00.0230618" startTime="2026-12-08T12:04:32.5557766+00:00" endTime="2026-12-08T12:04:32.5557766+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="552f0bc8-afac-479f-9c41-e80dc08e270f" />
+    <UnitTestResult executionId="1632973b-ae37-4941-916c-875a206f86ec" testId="8cec5e34-0393-c873-985a-8503816af03f" testName="ExpenseTracker.Api.Tests.SummaryServiceTests.Invalid_month_is_rejected_and_default_is_current" computerName="runnervm5g69j" duration="00:00:00.0279720" startTime="2026-12-08T12:04:32.5540092+00:00" endTime="2026-12-08T12:04:32.5540094+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1632973b-ae37-4941-916c-875a206f86ec" />
+    <UnitTestResult executionId="c25dde7d-209f-40e2-8525-c6b22ed71460" testId="6e04983b-da65-a25c-8e9f-2aa51302245a" testName="ExpenseTracker.Api.Tests.ReviewServiceTests.Manager_cannot_decide_own_or_other_team_expense" computerName="runnervm5g69j" duration="00:00:00.0022879" startTime="2026-12-08T12:04:32.5808758+00:00" endTime="2026-12-08T12:04:32.5808760+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c25dde7d-209f-40e2-8525-c6b22ed71460" />
+    <UnitTestResult executionId="6ecb80fc-ab23-4437-9d17-7e4ffbd408a8" testId="65716981-0251-4ede-22c2-c4f39c3eea7f" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 0, cur: &quot;USD&quot;, cat: &quot;Travel&quot;, desc: &quot;d&quot;, field: &quot;amount&quot;)" computerName="runnervm5g69j" duration="00:00:00.0291316" startTime="2026-12-08T12:04:32.5551066+00:00" endTime="2026-12-08T12:04:32.5551066+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ecb80fc-ab23-4437-9d17-7e4ffbd408a8" />
+    <UnitTestResult executionId="6a88132b-586c-44cf-8483-2db0c8fe1163" testId="35a78b5b-2777-7124-d7dd-069791fe678a" testName="ExpenseTracker.Api.Tests.SummaryServiceTests.Groups_by_category_and_currency_without_conversion" computerName="runnervm5g69j" duration="00:00:00.8611036" startTime="2026-12-08T12:04:32.5261346+00:00" endTime="2026-12-08T12:04:32.5261565+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a88132b-586c-44cf-8483-2db0c8fe1163" />
+    <UnitTestResult executionId="d24559a1-70fe-4a94-b160-9d6462d642c7" testId="db031950-c7e6-c54c-90db-5c674d1a451b" testName="ExpenseTracker.Api.Tests.ReviewServiceTests.Pending_lists_only_team_members_excluding_self" computerName="runnervm5g69j" duration="00:00:00.0375452" startTime="2026-12-08T12:04:32.5987148+00:00" endTime="2026-12-08T12:04:32.5987150+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d24559a1-70fe-4a94-b160-9d6462d642c7" />
+    <UnitTestResult executionId="449ac8c2-801c-4809-bf0c-9b7a0c9d0d9e" testId="cca11b05-ba02-1611-0c87-9adf146e3551" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 5, cur: &quot;USD&quot;, cat: &quot;Nope&quot;, desc: &quot;d&quot;, field: &quot;category&quot;)" computerName="runnervm5g69j" duration="00:00:00.0005509" startTime="2026-12-08T12:04:32.5650320+00:00" endTime="2026-12-08T12:04:32.5650321+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="449ac8c2-801c-4809-bf0c-9b7a0c9d0d9e" />
+    <UnitTestResult executionId="8aae8a02-3c27-40a8-80c9-542f4521576a" testId="67a4721a-98c8-e768-2ee5-52ab55c79b49" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_future_date" computerName="runnervm5g69j" duration="00:00:00.0010644" startTime="2026-12-08T12:04:32.6431548+00:00" endTime="2026-12-08T12:04:32.6431549+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8aae8a02-3c27-40a8-80c9-542f4521576a" />
+    <UnitTestResult executionId="73e24eeb-635d-495d-af8b-40bcf2dafee5" testId="29801697-9c81-b679-25db-e45b79820d02" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 5, cur: &quot;USD&quot;, cat: &quot;Travel&quot;, desc: &quot;  &quot;, field: &quot;description&quot;)" computerName="runnervm5g69j" duration="00:00:00.0005385" startTime="2026-12-08T12:04:32.5654632+00:00" endTime="2026-12-08T12:04:32.5654632+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="73e24eeb-635d-495d-af8b-40bcf2dafee5" />
+    <UnitTestResult executionId="2aa1c659-1118-48f0-b1dc-4d026d9faff6" testId="12408992-0a1e-d36d-0978-7d6745328ce5" testName="ExpenseTracker.Api.Tests.ReviewServiceTests.Approve_records_decision_and_allows_empty_comment" computerName="runnervm5g69j" duration="00:00:00.8714228" startTime="2026-12-08T12:04:32.5343431+00:00" endTime="2026-12-08T12:04:32.5343432+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2aa1c659-1118-48f0-b1dc-4d026d9faff6" />
+    <UnitTestResult executionId="e0f88b56-507b-434d-8e7e-b7a68ced2628" testId="98e98b5c-02d0-e126-e7f0-1027af07aa8c" testName="ExpenseTracker.Api.Tests.ReviewServiceTests.Employee_cannot_review" computerName="runnervm5g69j" duration="00:00:00.0028625" startTime="2026-12-08T12:04:32.5659956+00:00" endTime="2026-12-08T12:04:32.5659957+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0f88b56-507b-434d-8e7e-b7a68ced2628" />
+    <UnitTestResult executionId="c9a2217f-b427-4451-9502-5d90a523da3c" testId="4d49fcba-e51f-4c22-2134-d521856985e3" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 5, cur: &quot;XXX&quot;, cat: &quot;Travel&quot;, desc: &quot;d&quot;, field: &quot;currency&quot;)" computerName="runnervm5g69j" duration="00:00:00.0008580" startTime="2026-12-08T12:04:32.5562813+00:00" endTime="2026-12-08T12:04:32.5562814+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9a2217f-b427-4451-9502-5d90a523da3c" />
+    <UnitTestResult executionId="3942db6e-602f-490d-8922-36f05f4f8857" testId="412a2522-8490-6107-9cb5-29d0b2f96e96" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Update_and_delete_blocked_after_decision" computerName="runnervm5g69j" duration="00:00:00.0018118" startTime="2026-12-08T12:04:32.6420317+00:00" endTime="2026-12-08T12:04:32.6420319+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3942db6e-602f-490d-8922-36f05f4f8857" />
+    <UnitTestResult executionId="4d0f10de-a765-466b-b59d-7800d1f0dc58" testId="91a3726f-e9f8-c07c-661a-055a614ec16d" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Resubmit_only_allowed_for_own_rejected" computerName="runnervm5g69j" duration="00:00:00.0125162" startTime="2026-12-08T12:04:32.6401551+00:00" endTime="2026-12-08T12:04:32.6401553+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d0f10de-a765-466b-b59d-7800d1f0dc58" />
+    <UnitTestResult executionId="66a78c31-1b12-4095-91f2-067611e25cd8" testId="6cbb1c7d-1f33-1b25-2721-378087d95939" testName="ExpenseTracker.Api.Tests.SummaryServiceTests.Excludes_other_months_and_other_users" computerName="runnervm5g69j" duration="00:00:00.0026169" startTime="2026-12-08T12:04:32.5647612+00:00" endTime="2026-12-08T12:04:32.5647613+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66a78c31-1b12-4095-91f2-067611e25cd8" />
+    <UnitTestResult executionId="3c5dc5b8-6fc7-4be1-b022-7e80398179e0" testId="32d1aef3-7983-f89e-3337-407951e5765c" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Other_users_expense_is_not_found" computerName="runnervm5g69j" duration="00:00:00.0012036" startTime="2026-12-08T12:04:32.6444040+00:00" endTime="2026-12-08T12:04:32.6444041+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c5dc5b8-6fc7-4be1-b022-7e80398179e0" />
+    <UnitTestResult executionId="16d14c75-04da-4bab-9dc4-549075ce0f1e" testId="a54ed0e0-01ab-c228-9166-9d36dc54554b" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.List_returns_only_own_expenses" computerName="runnervm5g69j" duration="00:00:00.0232909" startTime="2026-12-08T12:04:32.6274994+00:00" endTime="2026-12-08T12:04:32.6274995+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16d14c75-04da-4bab-9dc4-549075ce0f1e" />
+    <UnitTestResult executionId="de198218-d337-4a31-98f2-6604c8a1e67b" testId="c675558b-5156-8716-7a46-69c9bd1bdbbf" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 1.234, cur: &quot;USD&quot;, cat: &quot;Travel&quot;, desc: &quot;d&quot;, field: &quot;amount&quot;)" computerName="runnervm5g69j" duration="00:00:00.0005390" startTime="2026-12-08T12:04:32.5643688+00:00" endTime="2026-12-08T12:04:32.5643689+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de198218-d337-4a31-98f2-6604c8a1e67b" />
+    <UnitTestResult executionId="5e4ba356-fbe0-4f41-9b6c-7f7a67298809" testId="1a6966cd-94fb-7d88-77e6-2f9a1ff860d9" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Pending_expense_can_be_edited_and_deleted" computerName="runnervm5g69j" duration="00:00:00.0461012" startTime="2026-12-08T12:04:32.6040416+00:00" endTime="2026-12-08T12:04:32.6040418+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e4ba356-fbe0-4f41-9b6c-7f7a67298809" />
+    <UnitTestResult executionId="3ffcbc77-477c-41b7-958e-fa3695ff36ad" testId="690760ab-6893-cee4-ab43-b3010b06ce4c" testName="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_normalizes_and_sets_pending" computerName="runnervm5g69j" duration="00:00:00.8565761" startTime="2026-12-08T12:04:32.5329163+00:00" endTime="2026-12-08T12:04:32.5329163+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ffcbc77-477c-41b7-958e-fa3695ff36ad" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Pending_expense_can_be_edited_and_deleted" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="1a6966cd-94fb-7d88-77e6-2f9a1ff860d9">
+      <Execution id="5e4ba356-fbe0-4f41-9b6c-7f7a67298809" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Pending_expense_can_be_edited_and_deleted" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ReviewServiceTests.Employee_cannot_review" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="98e98b5c-02d0-e126-e7f0-1027af07aa8c">
+      <Execution id="e0f88b56-507b-434d-8e7e-b7a68ced2628" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ReviewServiceTests" name="Employee_cannot_review" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Update_and_delete_blocked_after_decision" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="412a2522-8490-6107-9cb5-29d0b2f96e96">
+      <Execution id="3942db6e-602f-490d-8922-36f05f4f8857" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Update_and_delete_blocked_after_decision" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.SummaryServiceTests.Invalid_month_is_rejected_and_default_is_current" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="8cec5e34-0393-c873-985a-8503816af03f">
+      <Execution id="1632973b-ae37-4941-916c-875a206f86ec" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.SummaryServiceTests" name="Invalid_month_is_rejected_and_default_is_current" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.SummaryServiceTests.Excludes_other_months_and_other_users" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="6cbb1c7d-1f33-1b25-2721-378087d95939">
+      <Execution id="66a78c31-1b12-4095-91f2-067611e25cd8" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.SummaryServiceTests" name="Excludes_other_months_and_other_users" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Resubmit_only_allowed_for_own_rejected" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="91a3726f-e9f8-c07c-661a-055a614ec16d">
+      <Execution id="4d0f10de-a765-466b-b59d-7800d1f0dc58" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Resubmit_only_allowed_for_own_rejected" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ReviewServiceTests.Reject_requires_comment" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="4c5a83c3-989f-18cb-dc6a-2579f0fa286a">
+      <Execution id="552f0bc8-afac-479f-9c41-e80dc08e270f" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ReviewServiceTests" name="Reject_requires_comment" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 5, cur: &quot;USD&quot;, cat: &quot;Nope&quot;, desc: &quot;d&quot;, field: &quot;category&quot;)" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="cca11b05-ba02-1611-0c87-9adf146e3551">
+      <Execution id="449ac8c2-801c-4809-bf0c-9b7a0c9d0d9e" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Create_rejects_invalid_input" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_future_date" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="67a4721a-98c8-e768-2ee5-52ab55c79b49">
+      <Execution id="8aae8a02-3c27-40a8-80c9-542f4521576a" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Create_rejects_future_date" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 5, cur: &quot;USD&quot;, cat: &quot;Travel&quot;, desc: &quot;  &quot;, field: &quot;description&quot;)" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="29801697-9c81-b679-25db-e45b79820d02">
+      <Execution id="73e24eeb-635d-495d-af8b-40bcf2dafee5" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Create_rejects_invalid_input" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ReviewServiceTests.Approve_records_decision_and_allows_empty_comment" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="12408992-0a1e-d36d-0978-7d6745328ce5">
+      <Execution id="2aa1c659-1118-48f0-b1dc-4d026d9faff6" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ReviewServiceTests" name="Approve_records_decision_and_allows_empty_comment" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 0, cur: &quot;USD&quot;, cat: &quot;Travel&quot;, desc: &quot;d&quot;, field: &quot;amount&quot;)" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="65716981-0251-4ede-22c2-c4f39c3eea7f">
+      <Execution id="6ecb80fc-ab23-4437-9d17-7e4ffbd408a8" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Create_rejects_invalid_input" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_normalizes_and_sets_pending" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="690760ab-6893-cee4-ab43-b3010b06ce4c">
+      <Execution id="3ffcbc77-477c-41b7-958e-fa3695ff36ad" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Create_normalizes_and_sets_pending" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 5, cur: &quot;XXX&quot;, cat: &quot;Travel&quot;, desc: &quot;d&quot;, field: &quot;currency&quot;)" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="4d49fcba-e51f-4c22-2134-d521856985e3">
+      <Execution id="c9a2217f-b427-4451-9502-5d90a523da3c" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Create_rejects_invalid_input" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ReviewServiceTests.Pending_lists_only_team_members_excluding_self" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="db031950-c7e6-c54c-90db-5c674d1a451b">
+      <Execution id="d24559a1-70fe-4a94-b160-9d6462d642c7" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ReviewServiceTests" name="Pending_lists_only_team_members_excluding_self" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.List_returns_only_own_expenses" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="a54ed0e0-01ab-c228-9166-9d36dc54554b">
+      <Execution id="16d14c75-04da-4bab-9dc4-549075ce0f1e" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="List_returns_only_own_expenses" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.SummaryServiceTests.Groups_by_category_and_currency_without_conversion" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="35a78b5b-2777-7124-d7dd-069791fe678a">
+      <Execution id="6a88132b-586c-44cf-8483-2db0c8fe1163" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.SummaryServiceTests" name="Groups_by_category_and_currency_without_conversion" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Other_users_expense_is_not_found" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="32d1aef3-7983-f89e-3337-407951e5765c">
+      <Execution id="3c5dc5b8-6fc7-4be1-b022-7e80398179e0" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Other_users_expense_is_not_found" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ReviewServiceTests.Manager_cannot_decide_own_or_other_team_expense" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="6e04983b-da65-a25c-8e9f-2aa51302245a">
+      <Execution id="c25dde7d-209f-40e2-8525-c6b22ed71460" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ReviewServiceTests" name="Manager_cannot_decide_own_or_other_team_expense" />
+    </UnitTest>
+    <UnitTest name="ExpenseTracker.Api.Tests.ExpenseServiceTests.Create_rejects_invalid_input(amount: 1.234, cur: &quot;USD&quot;, cat: &quot;Travel&quot;, desc: &quot;d&quot;, field: &quot;amount&quot;)" storage="/home/runner/work/aidlc/aidlc/code/backend/expensetracker.api.tests/bin/release/net8.0/expensetracker.api.tests.dll" id="c675558b-5156-8716-7a46-69c9bd1bdbbf">
+      <Execution id="de198218-d337-4a31-98f2-6604c8a1e67b" />
+      <TestMethod codeBase="/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api.Tests/bin/Release/net8.0/ExpenseTracker.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ExpenseTracker.Api.Tests.ExpenseServiceTests" name="Create_rejects_invalid_input" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4c5a83c3-989f-18cb-dc6a-2579f0fa286a" executionId="552f0bc8-afac-479f-9c41-e80dc08e270f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8cec5e34-0393-c873-985a-8503816af03f" executionId="1632973b-ae37-4941-916c-875a206f86ec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e04983b-da65-a25c-8e9f-2aa51302245a" executionId="c25dde7d-209f-40e2-8525-c6b22ed71460" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65716981-0251-4ede-22c2-c4f39c3eea7f" executionId="6ecb80fc-ab23-4437-9d17-7e4ffbd408a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="35a78b5b-2777-7124-d7dd-069791fe678a" executionId="6a88132b-586c-44cf-8483-2db0c8fe1163" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db031950-c7e6-c54c-90db-5c674d1a451b" executionId="d24559a1-70fe-4a94-b160-9d6462d642c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cca11b05-ba02-1611-0c87-9adf146e3551" executionId="449ac8c2-801c-4809-bf0c-9b7a0c9d0d9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67a4721a-98c8-e768-2ee5-52ab55c79b49" executionId="8aae8a02-3c27-40a8-80c9-542f4521576a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29801697-9c81-b679-25db-e45b79820d02" executionId="73e24eeb-635d-495d-af8b-40bcf2dafee5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12408992-0a1e-d36d-0978-7d6745328ce5" executionId="2aa1c659-1118-48f0-b1dc-4d026d9faff6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="98e98b5c-02d0-e126-e7f0-1027af07aa8c" executionId="e0f88b56-507b-434d-8e7e-b7a68ced2628" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d49fcba-e51f-4c22-2134-d521856985e3" executionId="c9a2217f-b427-4451-9502-5d90a523da3c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="412a2522-8490-6107-9cb5-29d0b2f96e96" executionId="3942db6e-602f-490d-8922-36f05f4f8857" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91a3726f-e9f8-c07c-661a-055a614ec16d" executionId="4d0f10de-a765-466b-b59d-7800d1f0dc58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6cbb1c7d-1f33-1b25-2721-378087d95939" executionId="66a78c31-1b12-4095-91f2-067611e25cd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="32d1aef3-7983-f89e-3337-407951e5765c" executionId="3c5dc5b8-6fc7-4be1-b022-7e80398179e0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a54ed0e0-01ab-c228-9166-9d36dc54554b" executionId="16d14c75-04da-4bab-9dc4-549075ce0f1e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c675558b-5156-8716-7a46-69c9bd1bdbbf" executionId="de198218-d337-4a31-98f2-6604c8a1e67b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a6966cd-94fb-7d88-77e6-2f9a1ff860d9" executionId="5e4ba356-fbe0-4f41-9b6c-7f7a67298809" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="690760ab-6893-cee4-ab43-b3010b06ce4c" executionId="3ffcbc77-477c-41b7-958e-fa3695ff36ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="20" executed="20" passed="20" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.30]   Discovering: ExpenseTracker.Api.Tests
+[xUnit.net 00:00:00.71]   Discovered:  ExpenseTracker.Api.Tests
+[xUnit.net 00:00:00.71]   Starting:    ExpenseTracker.Api.Tests
+[xUnit.net 00:00:01.73]   Finished:    ExpenseTracker.Api.Tests
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="runnervm5g69j" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="runnervm5g69j/coverage.cobertura.xml"></A>
+          </UriAttachment>
+          <UriAttachment>
+            <A href="runnervm5g69j/coverage.json"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>

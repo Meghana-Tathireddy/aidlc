@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="0.528">
+    <testsuite name="src/lib/validation.test.ts" timestamp="2026-12-08T12:04:35.714Z" hostname="runnervm5g69j" tests="10" failures="0" errors="0" skipped="0" time="0.004452249">
+        <testcase classname="src/lib/validation.test.ts" name="validateExpense &gt; accepts a valid expense" time="0.001521952">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateExpense &gt; accepts whole numbers and one decimal" time="0.000235728">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateExpense &gt; rejects zero, negative and non-numeric amounts" time="0.000266553">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateExpense &gt; rejects more than two decimals" time="0.000150642">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateExpense &gt; rejects unknown currency and category" time="0.000131463">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateExpense &gt; rejects future dates but allows today" time="0.000141889">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateExpense &gt; requires a description of at most 500 characters" time="0.000142429">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateDecision &gt; requires a comment on reject only" time="0.000208207">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="validateDecision &gt; limits comment length" time="0.000102842">
+        </testcase>
+        <testcase classname="src/lib/validation.test.ts" name="todayIso &gt; formats a local date" time="0.000320001">
+        </testcase>
+    </testsuite>
+</testsuites>

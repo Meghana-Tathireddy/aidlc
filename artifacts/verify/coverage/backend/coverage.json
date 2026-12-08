@@ -1,0 +1,2408 @@
+{
+  "ExpenseTracker.Api.dll": {
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Program.cs": {
+      "Program/<<Main>$>d__0": {
+        "System.Void Program/<<Main>$>d__0::MoveNext()": {
+          "Lines": {
+            "9": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0,
+            "39": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0,
+            "43": 0,
+            "44": 0,
+            "45": 0,
+            "46": 0,
+            "47": 0,
+            "48": 0,
+            "49": 0,
+            "50": 0,
+            "51": 0,
+            "52": 0,
+            "54": 0,
+            "56": 0,
+            "58": 0,
+            "60": 0,
+            "61": 0,
+            "62": 0,
+            "63": 0,
+            "64": 0,
+            "66": 0,
+            "67": 0,
+            "68": 0,
+            "69": 0,
+            "71": 0,
+            "72": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "86": 0
+          },
+          "Branches": [
+            {
+              "Line": 12,
+              "Offset": 100,
+              "EndOffset": 102,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 12,
+              "Offset": 100,
+              "EndOffset": 113,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 16,
+              "Offset": 166,
+              "EndOffset": 168,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 16,
+              "Offset": 166,
+              "EndOffset": 188,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 16,
+              "Offset": 186,
+              "EndOffset": 188,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 16,
+              "Offset": 186,
+              "EndOffset": 199,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            },
+            {
+              "Line": 58,
+              "Offset": 549,
+              "EndOffset": 551,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 0
+            },
+            {
+              "Line": 58,
+              "Offset": 549,
+              "EndOffset": 582,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 0
+            },
+            {
+              "Line": 58,
+              "Offset": 577,
+              "EndOffset": 582,
+              "Path": 0,
+              "Ordinal": 8,
+              "Hits": 0
+            },
+            {
+              "Line": 63,
+              "Offset": 773,
+              "EndOffset": 775,
+              "Path": 0,
+              "Ordinal": 10,
+              "Hits": 0
+            },
+            {
+              "Line": 63,
+              "Offset": 773,
+              "EndOffset": 871,
+              "Path": 1,
+              "Ordinal": 11,
+              "Hits": 0
+            },
+            {
+              "Line": 58,
+              "Offset": 577,
+              "EndOffset": 911,
+              "Path": 1,
+              "Ordinal": 9,
+              "Hits": 0
+            },
+            {
+              "Line": 30,
+              "Offset": 117,
+              "EndOffset": 119,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 30,
+              "Offset": 117,
+              "EndOffset": 153,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 76,
+              "Offset": 47,
+              "EndOffset": 49,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 76,
+              "Offset": 47,
+              "EndOffset": 76,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 82,
+              "Offset": 114,
+              "EndOffset": 116,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 82,
+              "Offset": 114,
+              "EndOffset": 122,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 83,
+              "Offset": 139,
+              "EndOffset": 141,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 83,
+              "Offset": 139,
+              "EndOffset": 159,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Services/AppExceptions.cs": {
+      "ExpenseTracker.Api.Services.NotFoundException": {
+        "System.Void ExpenseTracker.Api.Services.NotFoundException::.ctor(System.String)": {
+          "Lines": {
+            "3": 3
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.ForbiddenException": {
+        "System.Void ExpenseTracker.Api.Services.ForbiddenException::.ctor(System.String)": {
+          "Lines": {
+            "5": 3
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.ConflictException": {
+        "System.Void ExpenseTracker.Api.Services.ConflictException::.ctor(System.String)": {
+          "Lines": {
+            "7": 3
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.UnauthorizedAppException": {
+        "System.Void ExpenseTracker.Api.Services.UnauthorizedAppException::.ctor(System.String)": {
+          "Lines": {
+            "9": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.ValidationFailedException": {
+        "System.Collections.Generic.IDictionary`2<System.String,System.String[]> ExpenseTracker.Api.Services.ValidationFailedException::get_Errors()": {
+          "Lines": {
+            "13": 15
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Services.ValidationFailedException::.ctor(System.Collections.Generic.IDictionary`2<System.String,System.String[]>)": {
+          "Lines": {
+            "11": 8
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Services.ValidationFailedException::.ctor(System.String,System.String)": {
+          "Lines": {
+            "16": 4
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Services/AuthService.cs": {
+      "ExpenseTracker.Api.Services.AuthService": {
+        "System.Void ExpenseTracker.Api.Services.AuthService::.ctor(ExpenseTracker.Api.Data.AppDbContext,Microsoft.Extensions.Configuration.IConfiguration)": {
+          "Lines": {
+            "12": 0,
+            "14": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.AuthService/<LoginAsync>d__4": {
+        "System.Void ExpenseTracker.Api.Services.AuthService/<LoginAsync>d__4::MoveNext()": {
+          "Lines": {
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "22": 0,
+            "23": 0,
+            "25": 0,
+            "26": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0,
+            "39": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0,
+            "44": 0,
+            "45": 0,
+            "46": 0,
+            "47": 0
+          },
+          "Branches": [
+            {
+              "Line": 18,
+              "Offset": 39,
+              "EndOffset": 41,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 18,
+              "Offset": 39,
+              "EndOffset": 45,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 19,
+              "Offset": 71,
+              "EndOffset": 73,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 19,
+              "Offset": 71,
+              "EndOffset": 91,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 19,
+              "Offset": 89,
+              "EndOffset": 91,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 19,
+              "Offset": 89,
+              "EndOffset": 102,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            },
+            {
+              "Line": 23,
+              "Offset": 320,
+              "EndOffset": 322,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 0
+            },
+            {
+              "Line": 23,
+              "Offset": 320,
+              "EndOffset": 333,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 0
+            },
+            {
+              "Line": 26,
+              "Offset": 368,
+              "EndOffset": 370,
+              "Path": 0,
+              "Ordinal": 8,
+              "Hits": 0
+            },
+            {
+              "Line": 26,
+              "Offset": 368,
+              "EndOffset": 381,
+              "Path": 1,
+              "Ordinal": 9,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Services/CurrentUserAccessor.cs": {
+      "ExpenseTracker.Api.Services.CurrentUser": {
+        "System.Guid ExpenseTracker.Api.Services.CurrentUser::get_Id()": {
+          "Lines": {
+            "6": 67
+          },
+          "Branches": []
+        },
+        "System.Boolean ExpenseTracker.Api.Services.CurrentUser::get_IsManager()": {
+          "Lines": {
+            "8": 8
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.CurrentUserAccessor": {
+        "ExpenseTracker.Api.Services.CurrentUser ExpenseTracker.Api.Services.CurrentUserAccessor::From(System.Security.Claims.ClaimsPrincipal)": {
+          "Lines": {
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "24": 0
+          },
+          "Branches": [
+            {
+              "Line": 21,
+              "Offset": 44,
+              "EndOffset": 46,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 21,
+              "Offset": 54,
+              "EndOffset": 56,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 21,
+              "Offset": 44,
+              "EndOffset": 66,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 21,
+              "Offset": 54,
+              "EndOffset": 66,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 21,
+              "Offset": 64,
+              "EndOffset": 66,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 21,
+              "Offset": 64,
+              "EndOffset": 77,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Services/ExpenseService.cs": {
+      "ExpenseTracker.Api.Services.ExpenseService": {
+        "System.ValueTuple`3<System.String,ExpenseTracker.Api.Models.ExpenseCategory,System.String> ExpenseTracker.Api.Services.ExpenseService::Validate(ExpenseTracker.Api.Models.ExpenseRequest)": {
+          "Lines": {
+            "91": 11,
+            "93": 12,
+            "94": 11,
+            "95": 9,
+            "97": 11,
+            "98": 12,
+            "100": 11,
+            "101": 11,
+            "102": 1,
+            "104": 11,
+            "105": 11,
+            "106": 12,
+            "108": 11,
+            "109": 12,
+            "110": 10,
+            "112": 17,
+            "113": 5
+          },
+          "Branches": [
+            {
+              "Line": 93,
+              "Offset": 22,
+              "EndOffset": 24,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 1
+            },
+            {
+              "Line": 93,
+              "Offset": 22,
+              "EndOffset": 51,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 10
+            },
+            {
+              "Line": 94,
+              "Offset": 74,
+              "EndOffset": 76,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 1
+            },
+            {
+              "Line": 94,
+              "Offset": 74,
+              "EndOffset": 103,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 9
+            },
+            {
+              "Line": 95,
+              "Offset": 128,
+              "EndOffset": 130,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 95,
+              "Offset": 128,
+              "EndOffset": 155,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 11
+            },
+            {
+              "Line": 97,
+              "Offset": 162,
+              "EndOffset": 164,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 0
+            },
+            {
+              "Line": 97,
+              "Offset": 162,
+              "EndOffset": 168,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 11
+            },
+            {
+              "Line": 97,
+              "Offset": 179,
+              "EndOffset": 181,
+              "Path": 0,
+              "Ordinal": 8,
+              "Hits": 0
+            },
+            {
+              "Line": 97,
+              "Offset": 179,
+              "EndOffset": 187,
+              "Path": 1,
+              "Ordinal": 9,
+              "Hits": 11
+            },
+            {
+              "Line": 98,
+              "Offset": 194,
+              "EndOffset": 196,
+              "Path": 0,
+              "Ordinal": 10,
+              "Hits": 1
+            },
+            {
+              "Line": 98,
+              "Offset": 194,
+              "EndOffset": 221,
+              "Path": 1,
+              "Ordinal": 11,
+              "Hits": 11
+            },
+            {
+              "Line": 101,
+              "Offset": 230,
+              "EndOffset": 232,
+              "Path": 0,
+              "Ordinal": 12,
+              "Hits": 0
+            },
+            {
+              "Line": 101,
+              "Offset": 230,
+              "EndOffset": 236,
+              "Path": 1,
+              "Ordinal": 13,
+              "Hits": 11
+            },
+            {
+              "Line": 101,
+              "Offset": 258,
+              "EndOffset": 260,
+              "Path": 0,
+              "Ordinal": 14,
+              "Hits": 1
+            },
+            {
+              "Line": 101,
+              "Offset": 258,
+              "EndOffset": 285,
+              "Path": 1,
+              "Ordinal": 15,
+              "Hits": 11
+            },
+            {
+              "Line": 105,
+              "Offset": 317,
+              "EndOffset": 319,
+              "Path": 0,
+              "Ordinal": 16,
+              "Hits": 0
+            },
+            {
+              "Line": 105,
+              "Offset": 317,
+              "EndOffset": 346,
+              "Path": 1,
+              "Ordinal": 17,
+              "Hits": 11
+            },
+            {
+              "Line": 106,
+              "Offset": 358,
+              "EndOffset": 360,
+              "Path": 0,
+              "Ordinal": 18,
+              "Hits": 1
+            },
+            {
+              "Line": 106,
+              "Offset": 358,
+              "EndOffset": 385,
+              "Path": 1,
+              "Ordinal": 19,
+              "Hits": 11
+            },
+            {
+              "Line": 108,
+              "Offset": 392,
+              "EndOffset": 394,
+              "Path": 0,
+              "Ordinal": 20,
+              "Hits": 0
+            },
+            {
+              "Line": 108,
+              "Offset": 392,
+              "EndOffset": 398,
+              "Path": 1,
+              "Ordinal": 21,
+              "Hits": 11
+            },
+            {
+              "Line": 108,
+              "Offset": 404,
+              "EndOffset": 406,
+              "Path": 0,
+              "Ordinal": 22,
+              "Hits": 0
+            },
+            {
+              "Line": 108,
+              "Offset": 404,
+              "EndOffset": 412,
+              "Path": 1,
+              "Ordinal": 23,
+              "Hits": 11
+            },
+            {
+              "Line": 109,
+              "Offset": 421,
+              "EndOffset": 423,
+              "Path": 0,
+              "Ordinal": 24,
+              "Hits": 1
+            },
+            {
+              "Line": 109,
+              "Offset": 421,
+              "EndOffset": 450,
+              "Path": 1,
+              "Ordinal": 25,
+              "Hits": 10
+            },
+            {
+              "Line": 110,
+              "Offset": 462,
+              "EndOffset": 464,
+              "Path": 0,
+              "Ordinal": 26,
+              "Hits": 0
+            },
+            {
+              "Line": 110,
+              "Offset": 462,
+              "EndOffset": 489,
+              "Path": 1,
+              "Ordinal": 27,
+              "Hits": 11
+            },
+            {
+              "Line": 112,
+              "Offset": 496,
+              "EndOffset": 498,
+              "Path": 0,
+              "Ordinal": 28,
+              "Hits": 6
+            },
+            {
+              "Line": 112,
+              "Offset": 496,
+              "EndOffset": 505,
+              "Path": 1,
+              "Ordinal": 29,
+              "Hits": 5
+            }
+          ]
+        },
+        "System.Void ExpenseTracker.Api.Services.ExpenseService::.ctor(ExpenseTracker.Api.Data.AppDbContext)": {
+          "Lines": {
+            "7": 12
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.ExpenseService/<CreateAsync>d__3": {
+        "System.Void ExpenseTracker.Api.Services.ExpenseService/<CreateAsync>d__3::MoveNext()": {
+          "Lines": {
+            "28": 10,
+            "30": 4,
+            "32": 3,
+            "33": 3,
+            "34": 2,
+            "35": 1,
+            "38": 2,
+            "39": 2,
+            "40": 2,
+            "41": 2,
+            "42": 2,
+            "43": 2,
+            "44": 2,
+            "45": 2,
+            "46": 2,
+            "47": 2,
+            "48": 2,
+            "49": 2,
+            "50": 2,
+            "51": 2,
+            "52": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2
+          },
+          "Branches": [
+            {
+              "Line": 30,
+              "Offset": 96,
+              "EndOffset": 101,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 3
+            },
+            {
+              "Line": 32,
+              "Offset": 464,
+              "EndOffset": 466,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 1
+            },
+            {
+              "Line": 32,
+              "Offset": 464,
+              "EndOffset": 478,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 2
+            },
+            {
+              "Line": 34,
+              "Offset": 488,
+              "EndOffset": 490,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 1
+            },
+            {
+              "Line": 30,
+              "Offset": 96,
+              "EndOffset": 501,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 2
+            },
+            {
+              "Line": 34,
+              "Offset": 488,
+              "EndOffset": 501,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 2
+            }
+          ]
+        }
+      },
+      "ExpenseTracker.Api.Services.ExpenseService/<DeleteAsync>d__5": {
+        "System.Void ExpenseTracker.Api.Services.ExpenseService/<DeleteAsync>d__5::MoveNext()": {
+          "Lines": {
+            "74": 3,
+            "75": 1,
+            "76": 1,
+            "77": 1
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.ExpenseService/<ListAsync>d__2": {
+        "System.Void ExpenseTracker.Api.Services.ExpenseService/<ListAsync>d__2::MoveNext()": {
+          "Lines": {
+            "11": 1,
+            "12": 1,
+            "13": 1,
+            "15": 1,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "22": 1,
+            "23": 1,
+            "24": 1
+          },
+          "Branches": [
+            {
+              "Line": 15,
+              "Offset": 334,
+              "EndOffset": 339,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 17,
+              "Offset": 364,
+              "EndOffset": 366,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 17,
+              "Offset": 364,
+              "EndOffset": 382,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 334,
+              "EndOffset": 518,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 1
+            }
+          ]
+        }
+      },
+      "ExpenseTracker.Api.Services.ExpenseService/<LoadOwnPendingAsync>d__6": {
+        "System.Void ExpenseTracker.Api.Services.ExpenseService/<LoadOwnPendingAsync>d__6::MoveNext()": {
+          "Lines": {
+            "81": 5,
+            "82": 5,
+            "83": 4,
+            "84": 2,
+            "85": 2,
+            "86": 2
+          },
+          "Branches": [
+            {
+              "Line": 81,
+              "Offset": 442,
+              "EndOffset": 444,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 1
+            },
+            {
+              "Line": 81,
+              "Offset": 442,
+              "EndOffset": 456,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 4
+            },
+            {
+              "Line": 83,
+              "Offset": 465,
+              "EndOffset": 467,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 2
+            },
+            {
+              "Line": 83,
+              "Offset": 465,
+              "EndOffset": 478,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 2
+            }
+          ]
+        }
+      },
+      "ExpenseTracker.Api.Services.ExpenseService/<UpdateAsync>d__4": {
+        "System.Void ExpenseTracker.Api.Services.ExpenseService/<UpdateAsync>d__4::MoveNext()": {
+          "Lines": {
+            "60": 2,
+            "61": 1,
+            "63": 1,
+            "64": 1,
+            "65": 1,
+            "66": 1,
+            "67": 1,
+            "68": 1,
+            "69": 1,
+            "70": 1
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Services/ReviewService.cs": {
+      "ExpenseTracker.Api.Services.ReviewService": {
+        "System.Void ExpenseTracker.Api.Services.ReviewService::RequireManager(ExpenseTracker.Api.Services.CurrentUser)": {
+          "Lines": {
+            "48": 10,
+            "49": 6
+          },
+          "Branches": [
+            {
+              "Line": 48,
+              "Offset": 6,
+              "EndOffset": 8,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 2
+            },
+            {
+              "Line": 48,
+              "Offset": 6,
+              "EndOffset": 19,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 6
+            }
+          ]
+        },
+        "System.Void ExpenseTracker.Api.Services.ReviewService::.ctor(ExpenseTracker.Api.Data.AppDbContext)": {
+          "Lines": {
+            "7": 5
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.ReviewService/<DecideAsync>d__3": {
+        "System.Void ExpenseTracker.Api.Services.ReviewService/<DecideAsync>d__3::MoveNext()": {
+          "Lines": {
+            "22": 6,
+            "24": 5,
+            "25": 5,
+            "26": 1,
+            "27": 4,
+            "28": 1,
+            "30": 3,
+            "31": 3,
+            "32": 1,
+            "33": 2,
+            "34": 0,
+            "36": 2,
+            "37": 2,
+            "38": 2,
+            "39": 2,
+            "40": 2,
+            "42": 2,
+            "43": 2,
+            "44": 2
+          },
+          "Branches": [
+            {
+              "Line": 25,
+              "Offset": 405,
+              "EndOffset": 407,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 5
+            },
+            {
+              "Line": 25,
+              "Offset": 405,
+              "EndOffset": 446,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 1
+            },
+            {
+              "Line": 25,
+              "Offset": 444,
+              "EndOffset": 446,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 1
+            },
+            {
+              "Line": 25,
+              "Offset": 444,
+              "EndOffset": 457,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 4
+            },
+            {
+              "Line": 27,
+              "Offset": 489,
+              "EndOffset": 491,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 1
+            },
+            {
+              "Line": 27,
+              "Offset": 489,
+              "EndOffset": 502,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 3
+            },
+            {
+              "Line": 30,
+              "Offset": 509,
+              "EndOffset": 511,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 1
+            },
+            {
+              "Line": 30,
+              "Offset": 509,
+              "EndOffset": 515,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 2
+            },
+            {
+              "Line": 31,
+              "Offset": 527,
+              "EndOffset": 529,
+              "Path": 0,
+              "Ordinal": 8,
+              "Hits": 2
+            },
+            {
+              "Line": 31,
+              "Offset": 535,
+              "EndOffset": 537,
+              "Path": 0,
+              "Ordinal": 10,
+              "Hits": 1
+            },
+            {
+              "Line": 31,
+              "Offset": 527,
+              "EndOffset": 553,
+              "Path": 1,
+              "Ordinal": 9,
+              "Hits": 2
+            },
+            {
+              "Line": 31,
+              "Offset": 535,
+              "EndOffset": 553,
+              "Path": 1,
+              "Ordinal": 11,
+              "Hits": 2
+            },
+            {
+              "Line": 33,
+              "Offset": 554,
+              "EndOffset": 556,
+              "Path": 0,
+              "Ordinal": 12,
+              "Hits": 1
+            },
+            {
+              "Line": 33,
+              "Offset": 567,
+              "EndOffset": 569,
+              "Path": 0,
+              "Ordinal": 14,
+              "Hits": 0
+            },
+            {
+              "Line": 33,
+              "Offset": 554,
+              "EndOffset": 585,
+              "Path": 1,
+              "Ordinal": 13,
+              "Hits": 2
+            },
+            {
+              "Line": 33,
+              "Offset": 567,
+              "EndOffset": 585,
+              "Path": 1,
+              "Ordinal": 15,
+              "Hits": 2
+            },
+            {
+              "Line": 36,
+              "Offset": 597,
+              "EndOffset": 599,
+              "Path": 0,
+              "Ordinal": 16,
+              "Hits": 1
+            },
+            {
+              "Line": 36,
+              "Offset": 597,
+              "EndOffset": 602,
+              "Path": 1,
+              "Ordinal": 17,
+              "Hits": 1
+            },
+            {
+              "Line": 39,
+              "Offset": 673,
+              "EndOffset": 675,
+              "Path": 0,
+              "Ordinal": 18,
+              "Hits": 1
+            },
+            {
+              "Line": 39,
+              "Offset": 673,
+              "EndOffset": 678,
+              "Path": 1,
+              "Ordinal": 19,
+              "Hits": 1
+            }
+          ]
+        }
+      },
+      "ExpenseTracker.Api.Services.ReviewService/<PendingForTeamAsync>d__2": {
+        "System.Void ExpenseTracker.Api.Services.ReviewService/<PendingForTeamAsync>d__2::MoveNext()": {
+          "Lines": {
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "14": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "18": 1
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Services/SummaryService.cs": {
+      "ExpenseTracker.Api.Services.SummaryService": {
+        "System.Void ExpenseTracker.Api.Services.SummaryService::.ctor(ExpenseTracker.Api.Data.AppDbContext)": {
+          "Lines": {
+            "8": 3
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.SummaryService/<>c": {
+        "<>f__AnonymousType4`2<ExpenseTracker.Api.Models.ExpenseCategory,System.String> ExpenseTracker.Api.Services.SummaryService/<>c::<MonthlyAsync>b__2_0(ExpenseTracker.Api.Models.Expense)": {
+          "Lines": {
+            "34": 4
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.SummaryRowDto ExpenseTracker.Api.Services.SummaryService/<>c::<MonthlyAsync>b__2_1(System.Linq.IGrouping`2<<>f__AnonymousType4`2<ExpenseTracker.Api.Models.ExpenseCategory,System.String>,ExpenseTracker.Api.Models.Expense>)": {
+          "Lines": {
+            "35": 2,
+            "36": 2,
+            "37": 7,
+            "38": 7
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Services.SummaryService/<>c::<MonthlyAsync>b__2_2(ExpenseTracker.Api.Models.SummaryRowDto)": {
+          "Lines": {
+            "39": 2
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Services.SummaryService/<>c::<MonthlyAsync>b__2_3(ExpenseTracker.Api.Models.SummaryRowDto)": {
+          "Lines": {
+            "40": 2
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Services.SummaryService/<MonthlyAsync>d__2": {
+        "System.Void ExpenseTracker.Api.Services.SummaryService/<MonthlyAsync>d__2::MoveNext()": {
+          "Lines": {
+            "13": 4,
+            "15": 1,
+            "16": 1,
+            "18": 3,
+            "20": 1,
+            "24": 2,
+            "26": 3,
+            "28": 3,
+            "29": 3,
+            "30": 3,
+            "31": 3,
+            "33": 3,
+            "41": 3,
+            "43": 3,
+            "44": 3
+          },
+          "Branches": [
+            {
+              "Line": 13,
+              "Offset": 59,
+              "EndOffset": 61,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 1
+            },
+            {
+              "Line": 13,
+              "Offset": 59,
+              "EndOffset": 101,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 3
+            },
+            {
+              "Line": 18,
+              "Offset": 125,
+              "EndOffset": 127,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 1
+            },
+            {
+              "Line": 18,
+              "Offset": 125,
+              "EndOffset": 143,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 2
+            }
+          ]
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Models/Dtos.cs": {
+      "ExpenseTracker.Api.Models.LoginRequest": {
+        "System.String ExpenseTracker.Api.Models.LoginRequest::get_Email()": {
+          "Lines": {
+            "3": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.UserDto": {
+        "System.Guid ExpenseTracker.Api.Models.UserDto::get_Id()": {
+          "Lines": {
+            "5": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.LoginResponse": {
+        "System.String ExpenseTracker.Api.Models.LoginResponse::get_Token()": {
+          "Lines": {
+            "7": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.ExpenseRequest": {
+        "System.Decimal ExpenseTracker.Api.Models.ExpenseRequest::get_Amount()": {
+          "Lines": {
+            "10": 43
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseRequest::get_Currency()": {
+          "Lines": {
+            "11": 11
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseRequest::get_Category()": {
+          "Lines": {
+            "12": 11
+          },
+          "Branches": []
+        },
+        "System.DateOnly ExpenseTracker.Api.Models.ExpenseRequest::get_ExpenseDate()": {
+          "Lines": {
+            "13": 26
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseRequest::get_Description()": {
+          "Lines": {
+            "14": 11
+          },
+          "Branches": []
+        },
+        "System.Nullable`1<System.Guid> ExpenseTracker.Api.Models.ExpenseRequest::get_ResubmittedFromId()": {
+          "Lines": {
+            "15": 18
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Models.ExpenseRequest::.ctor(System.Decimal,System.String,System.String,System.DateOnly,System.String,System.Nullable`1<System.Guid>)": {
+          "Lines": {
+            "9": 12
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.DecisionRequest": {
+        "System.String ExpenseTracker.Api.Models.DecisionRequest::get_Comment()": {
+          "Lines": {
+            "17": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.ExpenseDto": {
+        "System.Guid ExpenseTracker.Api.Models.ExpenseDto::get_Id()": {
+          "Lines": {
+            "20": 1
+          },
+          "Branches": []
+        },
+        "System.Decimal ExpenseTracker.Api.Models.ExpenseDto::get_Amount()": {
+          "Lines": {
+            "21": 1
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseDto::get_Currency()": {
+          "Lines": {
+            "22": 1
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseDto::get_Category()": {
+          "Lines": {
+            "23": 1
+          },
+          "Branches": []
+        },
+        "System.DateOnly ExpenseTracker.Api.Models.ExpenseDto::get_ExpenseDate()": {
+          "Lines": {
+            "24": 0
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseDto::get_Description()": {
+          "Lines": {
+            "25": 1
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseDto::get_Status()": {
+          "Lines": {
+            "26": 4
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseDto::get_OwnerName()": {
+          "Lines": {
+            "27": 0
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseDto::get_DecidedByName()": {
+          "Lines": {
+            "28": 1
+          },
+          "Branches": []
+        },
+        "System.Nullable`1<System.DateTime> ExpenseTracker.Api.Models.ExpenseDto::get_DecidedAt()": {
+          "Lines": {
+            "29": 1
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.ExpenseDto::get_DecisionComment()": {
+          "Lines": {
+            "30": 1
+          },
+          "Branches": []
+        },
+        "System.Nullable`1<System.Guid> ExpenseTracker.Api.Models.ExpenseDto::get_ResubmittedFromId()": {
+          "Lines": {
+            "31": 1
+          },
+          "Branches": []
+        },
+        "System.DateTime ExpenseTracker.Api.Models.ExpenseDto::get_CreatedAt()": {
+          "Lines": {
+            "32": 7
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Models.ExpenseDto::.ctor(System.Guid,System.Decimal,System.String,System.String,System.DateOnly,System.String,System.String,System.String,System.String,System.Nullable`1<System.DateTime>,System.String,System.Nullable`1<System.Guid>,System.DateTime)": {
+          "Lines": {
+            "19": 7
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.SummaryRowDto": {
+        "System.String ExpenseTracker.Api.Models.SummaryRowDto::get_Category()": {
+          "Lines": {
+            "34": 14
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.SummaryDto": {
+        "System.String ExpenseTracker.Api.Models.SummaryDto::get_Month()": {
+          "Lines": {
+            "36": 9
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.OptionDto": {
+        "System.String ExpenseTracker.Api.Models.OptionDto::get_Value()": {
+          "Lines": {
+            "38": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Models.ExpenseMapping": {
+        "ExpenseTracker.Api.Models.ExpenseDto ExpenseTracker.Api.Models.ExpenseMapping::ToDto(ExpenseTracker.Api.Models.Expense)": {
+          "Lines": {
+            "43": 7,
+            "44": 7,
+            "45": 7,
+            "46": 7
+          },
+          "Branches": [
+            {
+              "Line": 43,
+              "Offset": 77,
+              "EndOffset": 79,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 43,
+              "Offset": 77,
+              "EndOffset": 83,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 7
+            },
+            {
+              "Line": 43,
+              "Offset": 95,
+              "EndOffset": 97,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 5
+            },
+            {
+              "Line": 43,
+              "Offset": 95,
+              "EndOffset": 101,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 2
+            }
+          ]
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Models/Enums.cs": {
+      "ExpenseTracker.Api.Models.EnumParsing": {
+        "System.Boolean ExpenseTracker.Api.Models.EnumParsing::TryParseName(System.String,T&)": {
+          "Lines": {
+            "16": 11,
+            "17": 11,
+            "18": 11,
+            "19": 11,
+            "20": 11
+          },
+          "Branches": [
+            {
+              "Line": 17,
+              "Offset": 13,
+              "EndOffset": 15,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 17,
+              "Offset": 13,
+              "EndOffset": 17,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 11
+            },
+            {
+              "Line": 19,
+              "Offset": 57,
+              "EndOffset": 59,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 19,
+              "Offset": 57,
+              "EndOffset": 61,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 11
+            },
+            {
+              "Line": 20,
+              "Offset": 69,
+              "EndOffset": 71,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 10
+            },
+            {
+              "Line": 20,
+              "Offset": 69,
+              "EndOffset": 83,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 1
+            }
+          ]
+        },
+        "System.String ExpenseTracker.Api.Models.EnumParsing::Label(ExpenseTracker.Api.Models.ExpenseCategory)": {
+          "Lines": {
+            "24": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Models/Expense.cs": {
+      "ExpenseTracker.Api.Models.Expense": {
+        "System.Guid ExpenseTracker.Api.Models.Expense::get_Id()": {
+          "Lines": {
+            "5": 49
+          },
+          "Branches": []
+        },
+        "System.Guid ExpenseTracker.Api.Models.Expense::get_UserId()": {
+          "Lines": {
+            "6": 30
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.User ExpenseTracker.Api.Models.Expense::get_User()": {
+          "Lines": {
+            "7": 14
+          },
+          "Branches": []
+        },
+        "System.Decimal ExpenseTracker.Api.Models.Expense::get_Amount()": {
+          "Lines": {
+            "8": 38
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.Expense::get_Currency()": {
+          "Lines": {
+            "9": 72
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.ExpenseCategory ExpenseTracker.Api.Models.Expense::get_Category()": {
+          "Lines": {
+            "10": 38
+          },
+          "Branches": []
+        },
+        "System.DateOnly ExpenseTracker.Api.Models.Expense::get_ExpenseDate()": {
+          "Lines": {
+            "11": 34
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.Expense::get_Description()": {
+          "Lines": {
+            "12": 68
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.ExpenseStatus ExpenseTracker.Api.Models.Expense::get_Status()": {
+          "Lines": {
+            "13": 49
+          },
+          "Branches": []
+        },
+        "System.Nullable`1<System.Guid> ExpenseTracker.Api.Models.Expense::get_DecidedByUserId()": {
+          "Lines": {
+            "14": 2
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.User ExpenseTracker.Api.Models.Expense::get_DecidedBy()": {
+          "Lines": {
+            "15": 9
+          },
+          "Branches": []
+        },
+        "System.Nullable`1<System.DateTime> ExpenseTracker.Api.Models.Expense::get_DecidedAt()": {
+          "Lines": {
+            "16": 9
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.Expense::get_DecisionComment()": {
+          "Lines": {
+            "17": 9
+          },
+          "Branches": []
+        },
+        "System.Nullable`1<System.Guid> ExpenseTracker.Api.Models.Expense::get_ResubmittedFromId()": {
+          "Lines": {
+            "18": 9
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.Expense ExpenseTracker.Api.Models.Expense::get_ResubmittedFrom()": {
+          "Lines": {
+            "19": 0
+          },
+          "Branches": []
+        },
+        "System.DateTime ExpenseTracker.Api.Models.Expense::get_CreatedAt()": {
+          "Lines": {
+            "20": 33
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Models/SupportedCurrencies.cs": {
+      "ExpenseTracker.Api.Models.SupportedCurrencies": {
+        "System.Boolean ExpenseTracker.Api.Models.SupportedCurrencies::IsSupported(System.String)": {
+          "Lines": {
+            "11": 11
+          },
+          "Branches": [
+            {
+              "Line": 11,
+              "Offset": 1,
+              "EndOffset": 3,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 11
+            },
+            {
+              "Line": 11,
+              "Offset": 1,
+              "EndOffset": 25,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Void ExpenseTracker.Api.Models.SupportedCurrencies::.cctor()": {
+          "Lines": {
+            "5": 1,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Models/Team.cs": {
+      "ExpenseTracker.Api.Models.Team": {
+        "System.Guid ExpenseTracker.Api.Models.Team::get_Id()": {
+          "Lines": {
+            "5": 120
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.Team::get_Name()": {
+          "Lines": {
+            "6": 80
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Models/User.cs": {
+      "ExpenseTracker.Api.Models.User": {
+        "System.Guid ExpenseTracker.Api.Models.User::get_Id()": {
+          "Lines": {
+            "5": 132
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.User::get_Email()": {
+          "Lines": {
+            "7": 166
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.User::get_PasswordHash()": {
+          "Lines": {
+            "8": 166
+          },
+          "Branches": []
+        },
+        "System.String ExpenseTracker.Api.Models.User::get_FullName()": {
+          "Lines": {
+            "9": 175
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.Role ExpenseTracker.Api.Models.User::get_Role()": {
+          "Lines": {
+            "10": 108
+          },
+          "Branches": []
+        },
+        "System.Guid ExpenseTracker.Api.Models.User::get_TeamId()": {
+          "Lines": {
+            "11": 113
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.Team ExpenseTracker.Api.Models.User::get_Team()": {
+          "Lines": {
+            "12": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Middleware/ErrorHandlingMiddleware.cs": {
+      "ExpenseTracker.Api.Middleware.ErrorHandlingMiddleware": {
+        "System.Void ExpenseTracker.Api.Middleware.ErrorHandlingMiddleware::.ctor(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Logging.ILogger`1<ExpenseTracker.Api.Middleware.ErrorHandlingMiddleware>)": {
+          "Lines": {
+            "7": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Middleware.ErrorHandlingMiddleware/<InvokeAsync>d__3": {
+        "System.Void ExpenseTracker.Api.Middleware.ErrorHandlingMiddleware/<InvokeAsync>d__3::MoveNext()": {
+          "Lines": {
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "21": 0,
+            "22": 0,
+            "24": 0,
+            "25": 0,
+            "27": 0,
+            "28": 0,
+            "30": 0,
+            "31": 0,
+            "33": 0,
+            "34": 0,
+            "36": 0,
+            "37": 0,
+            "41": 0,
+            "42": 0,
+            "43": 0,
+            "44": 0,
+            "46": 0
+          },
+          "Branches": [
+            {
+              "Line": 15,
+              "Offset": 233,
+              "EndOffset": 235,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 250,
+              "EndOffset": 252,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 267,
+              "EndOffset": 272,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 287,
+              "EndOffset": 292,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 233,
+              "EndOffset": 317,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 250,
+              "EndOffset": 363,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 267,
+              "EndOffset": 415,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 287,
+              "EndOffset": 467,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 307,
+              "EndOffset": 516,
+              "Path": 1,
+              "Ordinal": 9,
+              "Hits": 0
+            },
+            {
+              "Line": 15,
+              "Offset": 307,
+              "EndOffset": 565,
+              "Path": 0,
+              "Ordinal": 8,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Data/AppDbContext.cs": {
+      "ExpenseTracker.Api.Data.AppDbContext": {
+        "Microsoft.EntityFrameworkCore.DbSet`1<ExpenseTracker.Api.Models.Team> ExpenseTracker.Api.Data.AppDbContext::get_Teams()": {
+          "Lines": {
+            "8": 20
+          },
+          "Branches": []
+        },
+        "Microsoft.EntityFrameworkCore.DbSet`1<ExpenseTracker.Api.Models.User> ExpenseTracker.Api.Data.AppDbContext::get_Users()": {
+          "Lines": {
+            "9": 24
+          },
+          "Branches": []
+        },
+        "Microsoft.EntityFrameworkCore.DbSet`1<ExpenseTracker.Api.Models.Expense> ExpenseTracker.Api.Data.AppDbContext::get_Expenses()": {
+          "Lines": {
+            "10": 46
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Data.AppDbContext::OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)": {
+          "Lines": {
+            "14": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "18": 2,
+            "20": 1,
+            "21": 1,
+            "22": 1,
+            "23": 1,
+            "24": 1,
+            "25": 1,
+            "26": 1,
+            "27": 1,
+            "28": 2,
+            "30": 1,
+            "31": 1,
+            "32": 1,
+            "33": 1,
+            "34": 1,
+            "35": 1,
+            "36": 1,
+            "37": 1,
+            "38": 1,
+            "39": 1,
+            "40": 1,
+            "41": 1,
+            "42": 2,
+            "43": 1
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Data.AppDbContext::.ctor(Microsoft.EntityFrameworkCore.DbContextOptions`1<ExpenseTracker.Api.Data.AppDbContext>)": {
+          "Lines": {
+            "6": 20
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Data/DbSeeder.cs": {
+      "ExpenseTracker.Api.Data.DbSeeder": {
+        "ExpenseTracker.Api.Models.User ExpenseTracker.Api.Data.DbSeeder::<SeedAsync>g__Make|1_0(System.String,System.String,ExpenseTracker.Api.Models.Role,ExpenseTracker.Api.Data.DbSeeder/<>c__DisplayClass1_0&)": {
+          "Lines": {
+            "22": 0,
+            "23": 0,
+            "24": 0
+          },
+          "Branches": []
+        },
+        "ExpenseTracker.Api.Models.Expense ExpenseTracker.Api.Data.DbSeeder::<SeedAsync>g__E|1_1(ExpenseTracker.Api.Models.User,System.Decimal,System.String,ExpenseTracker.Api.Models.ExpenseCategory,System.Int32,System.String,ExpenseTracker.Api.Data.DbSeeder/<>c__DisplayClass1_0&)": {
+          "Lines": {
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Data.DbSeeder/<SeedAsync>d__1": {
+        "System.Void ExpenseTracker.Api.Data.DbSeeder/<SeedAsync>d__1::MoveNext()": {
+          "Lines": {
+            "14": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "32": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0,
+            "43": 0,
+            "44": 0,
+            "46": 0,
+            "47": 0,
+            "48": 0,
+            "49": 0,
+            "50": 0,
+            "52": 0,
+            "53": 0,
+            "54": 0,
+            "55": 0,
+            "56": 0,
+            "58": 0,
+            "59": 0
+          },
+          "Branches": [
+            {
+              "Line": 14,
+              "Offset": 135,
+              "EndOffset": 137,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 14,
+              "Offset": 135,
+              "EndOffset": 142,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Data/Migrations/20240101000000_InitialCreate.cs": {
+      "ExpenseTracker.Api.Data.Migrations.InitialCreate": {
+        "System.Void ExpenseTracker.Api.Data.Migrations.InitialCreate::Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)": {
+          "Lines": {
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0,
+            "39": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0,
+            "43": 0,
+            "44": 0,
+            "45": 0,
+            "47": 0,
+            "48": 0,
+            "49": 0,
+            "50": 0,
+            "51": 0,
+            "52": 0,
+            "53": 0,
+            "54": 0,
+            "55": 0,
+            "56": 0,
+            "57": 0,
+            "58": 0,
+            "59": 0,
+            "60": 0,
+            "61": 0,
+            "62": 0,
+            "63": 0,
+            "64": 0,
+            "65": 0,
+            "66": 0,
+            "67": 0,
+            "68": 0,
+            "69": 0,
+            "70": 0,
+            "71": 0,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "88": 0,
+            "89": 0,
+            "90": 0,
+            "91": 0,
+            "92": 0,
+            "93": 0,
+            "94": 0
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Data.Migrations.InitialCreate::Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)": {
+          "Lines": {
+            "98": 0,
+            "99": 0,
+            "100": 0,
+            "101": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Data/Migrations/AppDbContextModelSnapshot.cs": {
+      "ExpenseTracker.Api.Data.Migrations.AppDbContextModelSnapshot": {
+        "System.Void ExpenseTracker.Api.Data.Migrations.AppDbContextModelSnapshot::BuildModel(Microsoft.EntityFrameworkCore.ModelBuilder)": {
+          "Lines": {
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "23": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0,
+            "39": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0,
+            "43": 0,
+            "44": 0,
+            "45": 0,
+            "46": 0,
+            "48": 0,
+            "49": 0,
+            "50": 0,
+            "51": 0,
+            "52": 0,
+            "53": 0,
+            "54": 0,
+            "55": 0,
+            "56": 0,
+            "58": 0,
+            "59": 0,
+            "60": 0,
+            "61": 0,
+            "62": 0,
+            "63": 0,
+            "64": 0,
+            "65": 0,
+            "66": 0,
+            "67": 0,
+            "68": 0,
+            "69": 0,
+            "70": 0,
+            "71": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "87": 0,
+            "88": 0,
+            "89": 0,
+            "90": 0,
+            "91": 0,
+            "92": 0,
+            "93": 0,
+            "94": 0,
+            "96": 0,
+            "97": 0,
+            "98": 0,
+            "99": 0,
+            "100": 0,
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0,
+            "107": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Controllers/AuthController.cs": {
+      "ExpenseTracker.Api.Controllers.AuthController": {
+        "System.Void ExpenseTracker.Api.Controllers.AuthController::.ctor(ExpenseTracker.Api.Services.AuthService)": {
+          "Lines": {
+            "10": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.AuthController/<Login>d__2": {
+        "System.Void ExpenseTracker.Api.Controllers.AuthController/<Login>d__2::MoveNext()": {
+          "Lines": {
+            "15": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Controllers/CategoriesController.cs": {
+      "ExpenseTracker.Api.Controllers.CategoriesController": {
+        "Microsoft.AspNetCore.Mvc.ActionResult`1<System.Collections.Generic.IEnumerable`1<ExpenseTracker.Api.Models.OptionDto>> ExpenseTracker.Api.Controllers.CategoriesController::Categories()": {
+          "Lines": {
+            "13": 0
+          },
+          "Branches": []
+        },
+        "Microsoft.AspNetCore.Mvc.ActionResult`1<System.Collections.Generic.IEnumerable`1<System.String>> ExpenseTracker.Api.Controllers.CategoriesController::Currencies()": {
+          "Lines": {
+            "16": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Controllers/ExpensesController.cs": {
+      "ExpenseTracker.Api.Controllers.ExpensesController": {
+        "ExpenseTracker.Api.Services.CurrentUser ExpenseTracker.Api.Controllers.ExpensesController::get_Me()": {
+          "Lines": {
+            "13": 0
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Controllers.ExpensesController::.ctor(ExpenseTracker.Api.Services.ExpenseService,ExpenseTracker.Api.Services.SummaryService)": {
+          "Lines": {
+            "11": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.ExpensesController/<Create>d__6": {
+        "System.Void ExpenseTracker.Api.Controllers.ExpensesController/<Create>d__6::MoveNext()": {
+          "Lines": {
+            "22": 0,
+            "23": 0,
+            "24": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.ExpensesController/<Delete>d__8": {
+        "System.Void ExpenseTracker.Api.Controllers.ExpensesController/<Delete>d__8::MoveNext()": {
+          "Lines": {
+            "33": 0,
+            "34": 0,
+            "35": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.ExpensesController/<List>d__5": {
+        "System.Void ExpenseTracker.Api.Controllers.ExpensesController/<List>d__5::MoveNext()": {
+          "Lines": {
+            "17": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.ExpensesController/<Summary>d__9": {
+        "System.Void ExpenseTracker.Api.Controllers.ExpensesController/<Summary>d__9::MoveNext()": {
+          "Lines": {
+            "39": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.ExpensesController/<Update>d__7": {
+        "System.Void ExpenseTracker.Api.Controllers.ExpensesController/<Update>d__7::MoveNext()": {
+          "Lines": {
+            "28": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/runner/work/aidlc/aidlc/code/backend/ExpenseTracker.Api/Controllers/TeamExpensesController.cs": {
+      "ExpenseTracker.Api.Controllers.TeamExpensesController": {
+        "ExpenseTracker.Api.Services.CurrentUser ExpenseTracker.Api.Controllers.TeamExpensesController::get_Me()": {
+          "Lines": {
+            "12": 0
+          },
+          "Branches": []
+        },
+        "System.Void ExpenseTracker.Api.Controllers.TeamExpensesController::.ctor(ExpenseTracker.Api.Services.ReviewService)": {
+          "Lines": {
+            "10": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.TeamExpensesController/<Approve>d__5": {
+        "System.Void ExpenseTracker.Api.Controllers.TeamExpensesController/<Approve>d__5::MoveNext()": {
+          "Lines": {
+            "20": 0
+          },
+          "Branches": [
+            {
+              "Line": 20,
+              "Offset": 43,
+              "EndOffset": 45,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 20,
+              "Offset": 43,
+              "EndOffset": 49,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        }
+      },
+      "ExpenseTracker.Api.Controllers.TeamExpensesController/<Pending>d__4": {
+        "System.Void ExpenseTracker.Api.Controllers.TeamExpensesController/<Pending>d__4::MoveNext()": {
+          "Lines": {
+            "16": 0
+          },
+          "Branches": []
+        }
+      },
+      "ExpenseTracker.Api.Controllers.TeamExpensesController/<Reject>d__6": {
+        "System.Void ExpenseTracker.Api.Controllers.TeamExpensesController/<Reject>d__6::MoveNext()": {
+          "Lines": {
+            "24": 0
+          },
+          "Branches": [
+            {
+              "Line": 24,
+              "Offset": 43,
+              "EndOffset": 45,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 24,
+              "Offset": 43,
+              "EndOffset": 49,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}
