@@ -6,21 +6,20 @@ using Microsoft.AspNetCore.Mvc;
 namespace ExpenseTracker.Api.Controllers;
 
 [ApiController]
-[Authorize(Roles = "Manager")]
-[Route("api")]
+[Authorize]
 public class TeamExpensesController(ReviewService review) : ControllerBase
 {
     private CurrentUser Me => CurrentUserAccessor.From(User);
 
-    [HttpGet("team/expenses/pending")]
+    [HttpGet("api/team/expenses/pending")]
     public async Task<ActionResult<List<ExpenseDto>>> Pending() =>
         Ok(await review.PendingForTeamAsync(Me));
 
-    [HttpPost("expenses/{id:guid}/approve")]
-    public async Task<ActionResult<ExpenseDto>> Approve(Guid id, DecisionRequest? request) =>
-        Ok(await review.ApproveAsync(Me, id, request?.Comment));
+    [HttpPost("api/expenses/{id:guid}/approve")]
+    public async Task<ActionResult<ExpenseDto>> Approve(Guid id, [FromBody] DecisionRequest? body) =>
+        Ok(await review.DecideAsync(Me, id, true, body?.Comment));
 
-    [HttpPost("expenses/{id:guid}/reject")]
-    public async Task<ActionResult<ExpenseDto>> Reject(Guid id, DecisionRequest? request) =>
-        Ok(await review.RejectAsync(Me, id, request?.Comment));
+    [HttpPost("api/expenses/{id:guid}/reject")]
+    public async Task<ActionResult<ExpenseDto>> Reject(Guid id, [FromBody] DecisionRequest? body) =>
+        Ok(await review.DecideAsync(Me, id, false, body?.Comment));
 }
