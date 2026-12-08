@@ -6,45 +6,45 @@ namespace ExpenseTracker.Api.Services;
 
 public class ReviewService(AppDbContext db)
 {
-    public async Task<List<ExpenseDto>> PendingForTeamAsync(CurrentUser me)
+    public async Task<List<ExpenseDto>> PendingForTeamAsync(CurrentUser manager)
     {
-        if (!me.IsManager) throw new ForbiddenException();
+        RequireManager(manager);
         var items = await db.Expenses.AsNoTracking()
-            .Include(e => e.User).Include(e => e.DecidedBy)
-            .Where(e => e.Status == ExpenseStatus.Pending && e.User!.TeamId == me.TeamId && e.UserId != me.UserId)
+            .Include(e => e.User)
+            .Where(e => e.Status == ExpenseStatus.Pending && e.User!.TeamId == manager.TeamId && e.UserId != manager.Id)
             .OrderBy(e => e.CreatedAt)
             .ToListAsync();
-        return items.Select(ExpenseDto.From).ToList();
+        return items.Select(ExpenseMapping.ToDto).ToList();
     }
 
-    public Task<ExpenseDto> ApproveAsync(CurrentUser me, Guid id, string? comment) =>
-        DecideAsync(me, id, ExpenseStatus.Approved, comment);
-
-    public Task<ExpenseDto> RejectAsync(CurrentUser me, Guid id, string? comment) =>
-        DecideAsync(me, id, ExpenseStatus.Rejected, comment);
-
-    private async Task<ExpenseDto> DecideAsync(CurrentUser me, Guid id, ExpenseStatus decision, string? comment)
+    public async Task<ExpenseDto> DecideAsync(CurrentUser manager, Guid id, bool approve, string? comment)
     {
-        if (!me.IsManager) throw new ForbiddenException();
+        RequireManager(manager);
 
         var expense = await db.Expenses.Include(e => e.User).FirstOrDefaultAsync(e => e.Id == id);
-        if (expense is null || expense.User!.TeamId != me.TeamId) throw new NotFoundException();
-        if (expense.UserId == me.UserId) throw new ForbiddenException("You cannot decide your own expense.");
+        if (expense is null || expense.User!.TeamId != manager.TeamId)
+            throw new NotFoundException("Expense not found.");
+        if (expense.UserId == manager.Id)
+            throw new ForbiddenException("You cannot decide your own expense.");
 
         var trimmed = comment?.Trim();
-        if (decision == ExpenseStatus.Rejected && string.IsNullOrEmpty(trimmed))
-            throw new ValidationFailedException(new Dictionary<string, string[]> { ["comment"] = ["A comment is required when rejecting."] });
+        if (!approve && string.IsNullOrEmpty(trimmed))
+            throw new ValidationFailedException("comment", "A comment is required when rejecting an expense.");
         if (trimmed is { Length: > 1000 })
-            throw new ValidationFailedException(new Dictionary<string, string[]> { ["comment"] = ["Comment must be 1000 characters or fewer."] });
+            throw new ValidationFailedException("comment", "Comment must be 1000 characters or fewer.");
 
-        // Last decision wins (BR15): no concurrency token.
-        expense.Status = decision;
-        expense.DecidedByUserId = me.UserId;
+        expense.Status = approve ? ExpenseStatus.Approved : ExpenseStatus.Rejected;
+        expense.DecidedByUserId = manager.Id;
         expense.DecidedAt = DateTime.UtcNow;
         expense.DecisionComment = string.IsNullOrEmpty(trimmed) ? null : trimmed;
         await db.SaveChangesAsync();
 
-        var reloaded = await db.Expenses.AsNoTracking().Include(e => e.User).Include(e => e.DecidedBy).FirstAsync(e => e.Id == id);
-        return ExpenseDto.From(reloaded);
+        expense.DecidedBy = await db.Users.AsNoTracking().FirstAsync(u => u.Id == manager.Id);
+        return ExpenseMapping.ToDto(expense);
+    }
+
+    private static void RequireManager(CurrentUser user)
+    {
+        if (!user.IsManager) throw new ForbiddenException("Only managers can review expenses.");
     }
 }
