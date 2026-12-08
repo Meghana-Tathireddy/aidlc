@@ -11,6 +11,6 @@ public class AuthController(AuthService auth) : ControllerBase
 {
     [HttpPost("login")]
     [AllowAnonymous]
-    public async Task<ActionResult<LoginResponse>> Login(LoginRequest request) =>
+    public async Task<ActionResult<LoginResponse>> Login([FromBody] LoginRequest request) =>
         Ok(await auth.LoginAsync(request));
 }
