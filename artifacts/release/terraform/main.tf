@@ -166,6 +166,25 @@ resource "aws_ecr_repository" "api" {
   tags                 = local.tags
 }
 
+# Copies the public placeholder image into the private repository (runs on the pipeline runner,
+# which has docker and the AWS CLI) so App Runner can start from a private ECR source. The
+# deploy script later switches the service to the real image in the same repository.
+resource "terraform_data" "bootstrap_image" {
+  triggers_replace = [aws_ecr_repository.api.repository_url, var.placeholder_image]
+
+  provisioner "local-exec" {
+    interpreter = ["/bin/bash", "-c"]
+    command     = <<-EOT
+      set -euo pipefail
+      REPO="${aws_ecr_repository.api.repository_url}"
+      aws ecr get-login-password --region "${var.region}" | docker login --username AWS --password-stdin "$${REPO%%/*}"
+      docker pull --platform linux/amd64 "${var.placeholder_image}"
+      docker tag "${var.placeholder_image}" "$REPO:bootstrap"
+      docker push "$REPO:bootstrap"
+    EOT
+  }
+}
+
 # ---------- IAM ----------
 data "aws_iam_policy_document" "build_assume" {
   statement {
@@ -231,13 +250,17 @@ resource "aws_apprunner_vpc_connector" "main" {
 resource "aws_apprunner_service" "api" {
   service_name = "expense-api-${var.name_suffix}"
 
-  # Public placeholder image: no authentication_configuration (App Runner rejects an access
-  # role for ECR_PUBLIC). The Deployment stage switches the service to the private ECR image.
+  # Private ECR source from the start (App Runner cannot change the repository type later).
+  # It starts on the copied placeholder image; the Deployment stage updates image, port,
+  # environment and health check through the deploy script.
   source_configuration {
     auto_deployments_enabled = false
+    authentication_configuration {
+      access_role_arn = aws_iam_role.access.arn
+    }
     image_repository {
-      image_identifier      = var.placeholder_image
-      image_repository_type = "ECR_PUBLIC"
+      image_identifier      = "${aws_ecr_repository.api.repository_url}:bootstrap"
+      image_repository_type = "ECR"
       image_configuration {
         port = "8000"
       }
@@ -257,16 +280,23 @@ resource "aws_apprunner_service" "api" {
     }
   }
 
-  # TCP check while the placeholder image runs; the Deployment stage switches to /health.
+  # TCP check while the placeholder image runs; the deploy script switches to /health.
   health_check_configuration {
     protocol = "TCP"
   }
 
   tags = local.tags
 
-  depends_on = [aws_iam_role_policy_attachment.access_ecr]
+  depends_on = [
+    aws_iam_role_policy_attachment.access_ecr,
+    terraform_data.bootstrap_image,
+  ]
 
   lifecycle {
-    ignore_changes = [source_configuration]
+    ignore_changes = [
+      source_configuration[0].image_repository[0].image_identifier,
+      source_configuration[0].image_repository[0].image_configuration,
+      health_check_configuration,
+    ]
   }
 }
