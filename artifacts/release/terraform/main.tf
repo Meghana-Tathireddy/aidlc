@@ -248,7 +248,9 @@ resource "aws_apprunner_vpc_connector" "main" {
 }
 
 resource "aws_apprunner_service" "api" {
-  service_name = "expense-api-${var.name_suffix}"
+  # The service name changed from "expense-api-<suffix>" so Terraform replaces the old service
+  # (it used a public image; App Runner cannot change the repository type in place).
+  service_name = "expense-app-${var.name_suffix}"
 
   # Private ECR source from the start (App Runner cannot change the repository type later).
   # It starts on the copied placeholder image; the Deployment stage updates image, port,
