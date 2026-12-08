@@ -1,11 +1,11 @@
 {
-  "name": "expense-tracker-frontend",
+  "name": "expense-tracker-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run"
   },
