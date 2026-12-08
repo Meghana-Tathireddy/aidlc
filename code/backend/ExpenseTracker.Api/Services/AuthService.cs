@@ -9,36 +9,40 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace ExpenseTracker.Api.Services;
 
-public class AuthService(AppDbContext db, IPasswordHasher<User> hasher, IConfiguration config)
+public class AuthService(AppDbContext db, IConfiguration config)
 {
-    public async Task<LoginResponse> LoginAsync(LoginRequest req)
+    private readonly PasswordHasher<User> _hasher = new();
+
+    public async Task<LoginResponse> LoginAsync(LoginRequest request)
     {
-        var email = (req.Email ?? string.Empty).Trim().ToLowerInvariant();
-        var user = await db.Users.FirstOrDefaultAsync(u => u.Email.ToLower() == email);
-        if (user is null || string.IsNullOrEmpty(req.Password)
-            || hasher.VerifyHashedPassword(user, user.PasswordHash, req.Password) == PasswordVerificationResult.Failed)
+        var email = request.Email?.Trim().ToLowerInvariant();
+        if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(request.Password))
             throw new UnauthorizedAppException();
 
-        var key = config["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key is not configured.");
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+        if (user is null) throw new UnauthorizedAppException();
+
+        var result = _hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
+        if (result == PasswordVerificationResult.Failed) throw new UnauthorizedAppException();
+
         var hours = config.GetValue("Jwt:ExpiryHours", 8);
+        var expires = DateTime.UtcNow.AddHours(hours);
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["Jwt:Key"]!));
         var claims = new[]
         {
-            new Claim("sub", user.Id.ToString()),
-            new Claim("email", user.Email),
-            new Claim("name", user.FullName),
-            new Claim("role", user.Role.ToString()),
-            new Claim("teamId", user.TeamId.ToString())
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(ClaimTypes.Email, user.Email),
+            new Claim(ClaimTypes.Name, user.FullName),
+            new Claim(ClaimTypes.Role, user.Role.ToString()),
+            new Claim(CurrentUserAccessor.TeamIdClaim, user.TeamId.ToString())
         };
-        var creds = new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)), SecurityAlgorithms.HmacSha256);
         var token = new JwtSecurityToken(
-            issuer: config["Jwt:Issuer"],
-            audience: config["Jwt:Audience"],
-            claims: claims,
-            expires: DateTime.UtcNow.AddHours(hours),
-            signingCredentials: creds);
+            issuer: config["Jwt:Issuer"], audience: config["Jwt:Audience"],
+            claims: claims, expires: expires,
+            signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
 
         return new LoginResponse(
-            new JwtSecurityTokenHandler().WriteToken(token),
+            new JwtSecurityTokenHandler().WriteToken(token), expires,
             new UserDto(user.Id, user.Email, user.FullName, user.Role.ToString(), user.TeamId));
     }
 }
