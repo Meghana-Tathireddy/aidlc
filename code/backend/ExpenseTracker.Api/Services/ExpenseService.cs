@@ -6,111 +6,110 @@ namespace ExpenseTracker.Api.Services;
 
 public class ExpenseService(AppDbContext db)
 {
-    public async Task<List<ExpenseDto>> ListAsync(CurrentUser me, string? status = null)
+    public async Task<List<ExpenseDto>> ListAsync(CurrentUser user, string? status)
     {
-        var q = db.Expenses.AsNoTracking()
+        var query = db.Expenses.AsNoTracking()
             .Include(e => e.User).Include(e => e.DecidedBy)
-            .Where(e => e.UserId == me.UserId);
+            .Where(e => e.UserId == user.Id);
+
         if (!string.IsNullOrWhiteSpace(status))
         {
-            if (!Enum.TryParse<ExpenseStatus>(status, true, out var s) || !Enum.GetNames<ExpenseStatus>().Contains(s.ToString()))
-                throw Fail("status", "Unknown status.");
-            q = q.Where(e => e.Status == s);
+            if (!EnumParsing.TryParseName<ExpenseStatus>(status, out var s))
+                throw new ValidationFailedException("status", "Unknown status.");
+            query = query.Where(e => e.Status == s);
         }
-        var items = await q.OrderByDescending(e => e.ExpenseDate).ThenByDescending(e => e.CreatedAt).ToListAsync();
-        return items.Select(ExpenseDto.From).ToList();
+
+        var items = await query.OrderByDescending(e => e.ExpenseDate).ThenByDescending(e => e.CreatedAt).ToListAsync();
+        return items.Select(ExpenseMapping.ToDto).ToList();
     }
 
-    public async Task<ExpenseDto> CreateAsync(CurrentUser me, ExpenseRequest req)
+    public async Task<ExpenseDto> CreateAsync(CurrentUser user, ExpenseRequest req)
     {
-        var (currency, category, description) = Validate(req);
+        var parsed = Validate(req);
 
-        if (req.ResubmittedFromId is Guid sourceId)
+        if (req.ResubmittedFromId is { } fromId)
         {
-            var source = await db.Expenses.AsNoTracking().FirstOrDefaultAsync(e => e.Id == sourceId && e.UserId == me.UserId)
-                         ?? throw new NotFoundException("The expense to resubmit was not found.");
+            var source = await db.Expenses.AsNoTracking().FirstOrDefaultAsync(e => e.Id == fromId && e.UserId == user.Id)
+                ?? throw new NotFoundException("The expense to resubmit was not found.");
             if (source.Status != ExpenseStatus.Rejected)
                 throw new ConflictException("Only rejected expenses can be resubmitted.");
         }
 
         var expense = new Expense
         {
-            UserId = me.UserId,
+            Id = Guid.NewGuid(),
+            UserId = user.Id,
             Amount = req.Amount,
-            Currency = currency,
-            Category = category,
+            Currency = parsed.Currency,
+            Category = parsed.Category,
             ExpenseDate = req.ExpenseDate,
-            Description = description,
+            Description = parsed.Description,
             Status = ExpenseStatus.Pending,
             ResubmittedFromId = req.ResubmittedFromId,
             CreatedAt = DateTime.UtcNow
         };
         db.Expenses.Add(expense);
         await db.SaveChangesAsync();
-        return await LoadDtoAsync(expense.Id);
+
+        expense.User = await db.Users.AsNoTracking().FirstAsync(u => u.Id == user.Id);
+        return ExpenseMapping.ToDto(expense);
     }
 
-    public async Task<ExpenseDto> UpdateAsync(CurrentUser me, Guid id, ExpenseRequest req)
+    public async Task<ExpenseDto> UpdateAsync(CurrentUser user, Guid id, ExpenseRequest req)
     {
-        var expense = await db.Expenses.FirstOrDefaultAsync(e => e.Id == id && e.UserId == me.UserId)
-                      ?? throw new NotFoundException();
-        if (expense.Status != ExpenseStatus.Pending)
-            throw new ConflictException("Only pending expenses can be edited.");
-        var (currency, category, description) = Validate(req);
+        var expense = await LoadOwnPendingAsync(user, id);
+        var parsed = Validate(req);
+
         expense.Amount = req.Amount;
-        expense.Currency = currency;
-        expense.Category = category;
+        expense.Currency = parsed.Currency;
+        expense.Category = parsed.Category;
         expense.ExpenseDate = req.ExpenseDate;
-        expense.Description = description;
+        expense.Description = parsed.Description;
         await db.SaveChangesAsync();
-        return await LoadDtoAsync(expense.Id);
+        return ExpenseMapping.ToDto(expense);
     }
 
-    public async Task DeleteAsync(CurrentUser me, Guid id)
+    public async Task DeleteAsync(CurrentUser user, Guid id)
     {
-        var expense = await db.Expenses.FirstOrDefaultAsync(e => e.Id == id && e.UserId == me.UserId)
-                      ?? throw new NotFoundException();
-        if (expense.Status != ExpenseStatus.Pending)
-            throw new ConflictException("Only pending expenses can be deleted.");
+        var expense = await LoadOwnPendingAsync(user, id);
         db.Expenses.Remove(expense);
         await db.SaveChangesAsync();
     }
 
-    private async Task<ExpenseDto> LoadDtoAsync(Guid id)
+    private async Task<Expense> LoadOwnPendingAsync(CurrentUser user, Guid id)
     {
-        var e = await db.Expenses.AsNoTracking().Include(x => x.User).Include(x => x.DecidedBy).FirstAsync(x => x.Id == id);
-        return ExpenseDto.From(e);
+        var expense = await db.Expenses.Include(e => e.User).FirstOrDefaultAsync(e => e.Id == id && e.UserId == user.Id)
+            ?? throw new NotFoundException("Expense not found.");
+        if (expense.Status != ExpenseStatus.Pending)
+            throw new ConflictException("Only pending expenses can be edited or deleted.");
+        return expense;
     }
 
+    /// <summary>Enforces BR1-BR5; returns the normalized values.</summary>
     public static (string Currency, ExpenseCategory Category, string Description) Validate(ExpenseRequest req)
     {
         var errors = new Dictionary<string, string[]>();
 
-        if (req.Amount <= 0) errors["amount"] = ["Amount must be greater than 0."];
-        else if (decimal.Round(req.Amount, 2) != req.Amount) errors["amount"] = ["Amount can have at most 2 decimal places."];
-        else if (req.Amount > 9_999_999_999_999m) errors["amount"] = ["Amount is too large."];
+        if (req.Amount <= 0) errors["amount"] = new[] { "Amount must be greater than zero." };
+        else if (decimal.Round(req.Amount, 2) != req.Amount) errors["amount"] = new[] { "Amount can have at most 2 decimal places." };
+        else if (req.Amount >= 10_000_000_000_000_000m) errors["amount"] = new[] { "Amount is too large." };
 
-        var currency = (req.Currency ?? string.Empty).Trim().ToUpperInvariant();
-        if (!SupportedCurrencies.IsSupported(currency)) errors["currency"] = ["Currency is not supported."];
+        var currency = req.Currency?.Trim().ToUpperInvariant() ?? "";
+        if (!SupportedCurrencies.IsSupported(currency)) errors["currency"] = new[] { "Currency is not supported." };
 
-        var category = ExpenseCategory.Other;
-        var catText = (req.Category ?? string.Empty).Trim();
-        var match = Enum.GetNames<ExpenseCategory>().FirstOrDefault(n => n.Equals(catText, StringComparison.OrdinalIgnoreCase));
-        if (match is null) errors["category"] = ["Category is not valid."];
-        else category = Enum.Parse<ExpenseCategory>(match);
+        ExpenseCategory category = default;
+        if (!EnumParsing.TryParseName(req.Category?.Replace(" ", ""), out category))
+            errors["category"] = new[] { "Category is not valid." };
 
-        if (req.ExpenseDate > DateOnly.FromDateTime(DateTime.UtcNow))
-            errors["expenseDate"] = ["Date cannot be in the future."];
-        if (req.ExpenseDate == default) errors["expenseDate"] = ["Date is required."];
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        if (req.ExpenseDate == default) errors["expenseDate"] = new[] { "Date is required." };
+        else if (req.ExpenseDate > today) errors["expenseDate"] = new[] { "Date cannot be in the future." };
 
-        var description = (req.Description ?? string.Empty).Trim();
-        if (description.Length == 0) errors["description"] = ["Description is required."];
-        else if (description.Length > 500) errors["description"] = ["Description must be 500 characters or fewer."];
+        var description = req.Description?.Trim() ?? "";
+        if (description.Length == 0) errors["description"] = new[] { "Description is required." };
+        else if (description.Length > 500) errors["description"] = new[] { "Description must be 500 characters or fewer." };
 
         if (errors.Count > 0) throw new ValidationFailedException(errors);
         return (currency, category, description);
     }
-
-    private static ValidationFailedException Fail(string field, string message) =>
-        new(new Dictionary<string, string[]> { [field] = [message] });
 }
