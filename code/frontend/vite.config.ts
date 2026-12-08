@@ -1,8 +1,8 @@
 /// <reference types="vitest" />
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// The backend listens on http://localhost:5080 in Development (see appsettings.Development.json).
+// Dev server proxies /api to the backend (default http://localhost:5080, see appsettings.Development.json).
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -11,6 +11,5 @@ export default defineConfig({
       '/api': { target: 'http://localhost:5080', changeOrigin: true },
     },
   },
-  build: { outDir: 'dist' },
   test: { environment: 'node' },
-});
+})
