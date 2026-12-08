@@ -1,5 +1,62 @@
 
-No changes. Your infrastructure matches the configuration.
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
 
-Terraform has compared your real infrastructure against your configuration
-and found no differences, so no changes are needed.
+Terraform will perform the following actions:
+
+  # aws_apprunner_service.api must be replaced
+-/+ resource "aws_apprunner_service" "api" {
+      ~ arn                            = "arn:aws:apprunner:us-east-1:869588908060:service/expense-api-f229f/9b35098a320b4523b12bd366b5ebd0db" -> (known after apply)
+      ~ auto_scaling_configuration_arn = "arn:aws:apprunner:us-east-1:869588908060:autoscalingconfiguration/DefaultConfiguration/1/00000000000000000000000000000001" -> (known after apply)
+      ~ id                             = "arn:aws:apprunner:us-east-1:869588908060:service/expense-api-f229f/9b35098a320b4523b12bd366b5ebd0db" -> (known after apply)
+      ~ service_id                     = "9b35098a320b4523b12bd366b5ebd0db" -> (known after apply)
+      ~ service_name                   = "expense-api-f229f" -> "expense-app-f229f" # forces replacement
+      ~ service_url                    = "pzpe42cip7.us-east-1.awsapprunner.com" -> (known after apply)
+      ~ status                         = "RUNNING" -> (known after apply)
+        tags                           = {
+            "aidlc_project" = "f229f"
+            "managed_by"    = "aidlc"
+        }
+        # (1 unchanged attribute hidden)
+
+      ~ network_configuration {
+            # (1 unchanged attribute hidden)
+
+          ~ ingress_configuration (known after apply)
+          - ingress_configuration {
+              - is_publicly_accessible = true -> null
+            }
+
+            # (1 unchanged block hidden)
+        }
+
+      ~ source_configuration {
+            # (1 unchanged attribute hidden)
+
+          + authentication_configuration {
+              + access_role_arn = "arn:aws:iam::869588908060:role/expense-apprunner-access-f229f"
+            }
+
+          ~ image_repository {
+              ~ image_identifier      = "public.ecr.aws/aws-containers/hello-app-runner:latest" -> "869588908060.dkr.ecr.us-east-1.amazonaws.com/expense-api-f229f:bootstrap"
+              ~ image_repository_type = "ECR_PUBLIC" -> "ECR"
+
+              ~ image_configuration {
+                  - runtime_environment_secrets   = {} -> null
+                  - runtime_environment_variables = {} -> null
+                    # (2 unchanged attributes hidden)
+                }
+            }
+        }
+
+        # (2 unchanged blocks hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ app_url                     = "https://pzpe42cip7.us-east-1.awsapprunner.com" -> (known after apply)
+  ~ apprunner_service_arn       = "arn:aws:apprunner:us-east-1:869588908060:service/expense-api-f229f/9b35098a320b4523b12bd366b5ebd0db" -> (known after apply)
+  ~ apprunner_service_name      = "expense-api-f229f" -> "expense-app-f229f"
+  ~ health_check_url            = "https://pzpe42cip7.us-east-1.awsapprunner.com/health" -> (known after apply)

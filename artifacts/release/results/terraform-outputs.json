@@ -2,7 +2,7 @@
   "app_url": {
     "sensitive": false,
     "type": "string",
-    "value": "https://pzpe42cip7.us-east-1.awsapprunner.com"
+    "value": "https://frt5vucwm5.us-east-1.awsapprunner.com"
   },
   "apprunner_access_role_arn": {
     "sensitive": false,
@@ -17,12 +17,12 @@
   "apprunner_service_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:apprunner:us-east-1:869588908060:service/expense-api-f229f/9b35098a320b4523b12bd366b5ebd0db"
+    "value": "arn:aws:apprunner:us-east-1:869588908060:service/expense-app-f229f/27d3b3b59a50488295cc33203b8f0fc7"
   },
   "apprunner_service_name": {
     "sensitive": false,
     "type": "string",
-    "value": "expense-api-f229f"
+    "value": "expense-app-f229f"
   },
   "db_connection_secret_arn": {
     "sensitive": false,
@@ -47,7 +47,7 @@
   "health_check_url": {
     "sensitive": false,
     "type": "string",
-    "value": "https://pzpe42cip7.us-east-1.awsapprunner.com/health"
+    "value": "https://frt5vucwm5.us-east-1.awsapprunner.com/health"
   },
   "jwt_key_secret_arn": {
     "sensitive": false,
