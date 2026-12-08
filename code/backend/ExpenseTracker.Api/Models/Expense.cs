@@ -2,7 +2,7 @@ namespace ExpenseTracker.Api.Models;
 
 public class Expense
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid Id { get; set; }
     public Guid UserId { get; set; }
     public User? User { get; set; }
     public decimal Amount { get; set; }
@@ -16,5 +16,6 @@ public class Expense
     public DateTime? DecidedAt { get; set; }
     public string? DecisionComment { get; set; }
     public Guid? ResubmittedFromId { get; set; }
+    public Expense? ResubmittedFrom { get; set; }
     public DateTime CreatedAt { get; set; }
 }
