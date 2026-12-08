@@ -5,16 +5,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ExpenseTracker.Api.Tests;
 
-public class TestDb
+public sealed class TestDb : IDisposable
 {
     public AppDbContext Db { get; }
-    public Team Team { get; } = new() { Name = "Eng" };
-    public Team OtherTeam { get; } = new() { Name = "Sales" };
-    public User Alice { get; }
-    public User Bob { get; }
+    public Team Team { get; } = new() { Id = Guid.NewGuid(), Name = "T1" };
+    public Team OtherTeam { get; } = new() { Id = Guid.NewGuid(), Name = "T2" };
     public User Manager { get; }
-    public User Manager2 { get; }
-    public User OtherEmployee { get; }
+    public User Employee { get; }
+    public User Employee2 { get; }
     public User OtherManager { get; }
 
     public TestDb()
@@ -22,28 +20,37 @@ public class TestDb
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
         Db = new AppDbContext(options);
-
-        User Make(string name, UserRole role, Team team) =>
-            new() { Email = $"{name}@x.com", FullName = name, Role = role, TeamId = team.Id, PasswordHash = "x" };
-
-        Alice = Make("alice", UserRole.Employee, Team);
-        Bob = Make("bob", UserRole.Employee, Team);
-        Manager = Make("manager", UserRole.Manager, Team);
-        Manager2 = Make("manager2", UserRole.Manager, Team);
-        OtherEmployee = Make("other", UserRole.Employee, OtherTeam);
-        OtherManager = Make("othermgr", UserRole.Manager, OtherTeam);
+        Manager = MakeUser("m@x.com", "Manager", Role.Manager, Team.Id);
+        Employee = MakeUser("e@x.com", "Employee", Role.Employee, Team.Id);
+        Employee2 = MakeUser("e2@x.com", "Employee Two", Role.Employee, Team.Id);
+        OtherManager = MakeUser("om@x.com", "Other Manager", Role.Manager, OtherTeam.Id);
         Db.Teams.AddRange(Team, OtherTeam);
-        Db.Users.AddRange(Alice, Bob, Manager, Manager2, OtherEmployee, OtherManager);
+        Db.Users.AddRange(Manager, Employee, Employee2, OtherManager);
         Db.SaveChanges();
     }
 
-    public static CurrentUser As(User u) => new(u.Id, u.TeamId, u.Role);
+    private static User MakeUser(string email, string name, Role role, Guid teamId) =>
+        new() { Id = Guid.NewGuid(), Email = email, FullName = name, Role = role, TeamId = teamId, PasswordHash = "x" };
 
-    public static ExpenseRequest Request(
-        decimal amount = 10m, string currency = "USD", string category = "Meals",
-        DateOnly? date = null, string description = "Lunch", Guid? resubmitted = null) =>
-        new(amount, currency, category, date ?? DateOnly.FromDateTime(DateTime.UtcNow), description, resubmitted);
+    public static CurrentUser Caller(User u) => new(u.Id, u.TeamId, u.Role);
 
-    public async Task<ExpenseDto> Submit(User u, ExpenseRequest? req = null) =>
-        await new ExpenseService(Db).CreateAsync(As(u), req ?? Request());
+    public Expense AddExpense(User owner, decimal amount = 10m, string currency = "USD",
+        ExpenseCategory cat = ExpenseCategory.Meals, ExpenseStatus status = ExpenseStatus.Pending,
+        DateOnly? date = null)
+    {
+        var e = new Expense
+        {
+            Id = Guid.NewGuid(), UserId = owner.Id, Amount = amount, Currency = currency, Category = cat,
+            ExpenseDate = date ?? DateOnly.FromDateTime(DateTime.UtcNow), Description = "desc",
+            Status = status, CreatedAt = DateTime.UtcNow
+        };
+        Db.Expenses.Add(e);
+        Db.SaveChanges();
+        return e;
+    }
+
+    public static ExpenseRequest ValidRequest(Guid? resubmitFrom = null) => new(
+        25.50m, "usd", "Travel", DateOnly.FromDateTime(DateTime.UtcNow), "  Taxi  ", resubmitFrom);
+
+    public void Dispose() => Db.Dispose();
 }
