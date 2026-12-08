@@ -20,100 +20,89 @@ namespace ExpenseTracker.Api.Data.Migrations
                 .HasAnnotation("ProductVersion", "8.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
-            modelBuilder.UseIdentityByDefaultColumns();
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("ExpenseTracker.Api.Models.Expense", b =>
-                {
-                    b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
-                    b.Property<decimal>("Amount").HasColumnType("numeric(18,2)");
-                    b.Property<string>("Category").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
-                    b.Property<DateTime>("CreatedAt").HasColumnType("timestamp with time zone");
-                    b.Property<string>("Currency").IsRequired().HasMaxLength(3).HasColumnType("character varying(3)");
-                    b.Property<DateTime?>("DecidedAt").HasColumnType("timestamp with time zone");
-                    b.Property<Guid?>("DecidedByUserId").HasColumnType("uuid");
-                    b.Property<string>("DecisionComment").HasMaxLength(1000).HasColumnType("character varying(1000)");
-                    b.Property<string>("Description").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
-                    b.Property<DateOnly>("ExpenseDate").HasColumnType("date");
-                    b.Property<Guid?>("ResubmittedFromId").HasColumnType("uuid");
-                    b.Property<string>("Status").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
-                    b.Property<Guid>("UserId").HasColumnType("uuid");
+            {
+                b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
+                b.Property<decimal>("Amount").HasColumnType("numeric(18,2)");
+                b.Property<string>("Category").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+                b.Property<DateTime>("CreatedAt").HasColumnType("timestamp with time zone");
+                b.Property<string>("Currency").IsRequired().HasMaxLength(3).HasColumnType("character varying(3)");
+                b.Property<DateTime?>("DecidedAt").HasColumnType("timestamp with time zone");
+                b.Property<Guid?>("DecidedByUserId").HasColumnType("uuid");
+                b.Property<string>("DecisionComment").HasMaxLength(1000).HasColumnType("character varying(1000)");
+                b.Property<string>("Description").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+                b.Property<DateOnly>("ExpenseDate").HasColumnType("date");
+                b.Property<Guid?>("ResubmittedFromId").HasColumnType("uuid");
+                b.Property<string>("Status").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+                b.Property<Guid>("UserId").HasColumnType("uuid");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("DecidedByUserId");
-                    b.HasIndex("ResubmittedFromId");
-                    b.HasIndex("Status");
-                    b.HasIndex("UserId", "ExpenseDate");
-
-                    b.ToTable("Expenses");
-                });
+                b.HasKey("Id");
+                b.HasIndex("DecidedByUserId");
+                b.HasIndex("ResubmittedFromId");
+                b.HasIndex("UserId", "ExpenseDate");
+                b.ToTable("Expenses");
+            });
 
             modelBuilder.Entity("ExpenseTracker.Api.Models.Team", b =>
-                {
-                    b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
-                    b.Property<string>("Name").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)");
+            {
+                b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
+                b.Property<string>("Name").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("Name").IsUnique();
-
-                    b.ToTable("Teams");
-                });
+                b.HasKey("Id");
+                b.HasIndex("Name").IsUnique();
+                b.ToTable("Teams");
+            });
 
             modelBuilder.Entity("ExpenseTracker.Api.Models.User", b =>
-                {
-                    b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
-                    b.Property<string>("Email").IsRequired().HasMaxLength(256).HasColumnType("character varying(256)");
-                    b.Property<string>("FullName").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)");
-                    b.Property<string>("PasswordHash").IsRequired().HasColumnType("text");
-                    b.Property<string>("Role").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
-                    b.Property<Guid>("TeamId").HasColumnType("uuid");
+            {
+                b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
+                b.Property<string>("Email").IsRequired().HasMaxLength(256).HasColumnType("character varying(256)");
+                b.Property<string>("FullName").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)");
+                b.Property<string>("PasswordHash").IsRequired().HasColumnType("text");
+                b.Property<string>("Role").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+                b.Property<Guid>("TeamId").HasColumnType("uuid");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("Email").IsUnique();
-                    b.HasIndex("TeamId");
-
-                    b.ToTable("Users");
-                });
+                b.HasKey("Id");
+                b.HasIndex("Email").IsUnique();
+                b.HasIndex("TeamId");
+                b.ToTable("Users");
+            });
 
             modelBuilder.Entity("ExpenseTracker.Api.Models.Expense", b =>
-                {
-                    b.HasOne("ExpenseTracker.Api.Models.User", "DecidedBy")
-                        .WithMany()
-                        .HasForeignKey("DecidedByUserId")
-                        .OnDelete(DeleteBehavior.Restrict);
+            {
+                b.HasOne("ExpenseTracker.Api.Models.User", "DecidedBy")
+                    .WithMany()
+                    .HasForeignKey("DecidedByUserId")
+                    .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("ExpenseTracker.Api.Models.Expense", null)
-                        .WithMany()
-                        .HasForeignKey("ResubmittedFromId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                b.HasOne("ExpenseTracker.Api.Models.Expense", "ResubmittedFrom")
+                    .WithMany()
+                    .HasForeignKey("ResubmittedFromId")
+                    .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("ExpenseTracker.Api.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                b.HasOne("ExpenseTracker.Api.Models.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
-                    b.Navigation("DecidedBy");
-                    b.Navigation("User");
-                });
+                b.Navigation("DecidedBy");
+                b.Navigation("ResubmittedFrom");
+                b.Navigation("User");
+            });
 
             modelBuilder.Entity("ExpenseTracker.Api.Models.User", b =>
-                {
-                    b.HasOne("ExpenseTracker.Api.Models.Team", "Team")
-                        .WithMany("Users")
-                        .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+            {
+                b.HasOne("ExpenseTracker.Api.Models.Team", "Team")
+                    .WithMany()
+                    .HasForeignKey("TeamId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
-                    b.Navigation("Team");
-                });
-
-            modelBuilder.Entity("ExpenseTracker.Api.Models.Team", b =>
-                {
-                    b.Navigation("Users");
-                });
+                b.Navigation("Team");
+            });
 #pragma warning restore 612, 618
         }
     }
