@@ -1,0 +1,57 @@
+{
+  "app_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "https://pzpe42cip7.us-east-1.awsapprunner.com"
+  },
+  "apprunner_access_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::869588908060:role/expense-apprunner-access-f229f"
+  },
+  "apprunner_instance_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::869588908060:role/expense-apprunner-instance-f229f"
+  },
+  "apprunner_service_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:apprunner:us-east-1:869588908060:service/expense-api-f229f/9b35098a320b4523b12bd366b5ebd0db"
+  },
+  "apprunner_service_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "expense-api-f229f"
+  },
+  "db_connection_secret_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-db-connection-f229f-IiMrsq"
+  },
+  "db_host": {
+    "sensitive": false,
+    "type": "string",
+    "value": "expense-db-f229f.cbqmuee3itpm.us-east-1.rds.amazonaws.com"
+  },
+  "ecr_repository_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "expense-api-f229f"
+  },
+  "ecr_repository_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "869588908060.dkr.ecr.us-east-1.amazonaws.com/expense-api-f229f"
+  },
+  "health_check_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "https://pzpe42cip7.us-east-1.awsapprunner.com/health"
+  },
+  "jwt_key_secret_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-jwt-key-f229f-9kWLOq"
+  }
+}
