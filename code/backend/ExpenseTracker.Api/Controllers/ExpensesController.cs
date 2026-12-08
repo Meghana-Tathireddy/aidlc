@@ -17,14 +17,14 @@ public class ExpensesController(ExpenseService expenses, SummaryService summary)
         Ok(await expenses.ListAsync(Me, status));
 
     [HttpPost]
-    public async Task<ActionResult<ExpenseDto>> Create(ExpenseRequest request)
+    public async Task<ActionResult<ExpenseDto>> Create([FromBody] ExpenseRequest request)
     {
-        var dto = await expenses.CreateAsync(Me, request);
-        return Created($"/api/expenses/{dto.Id}", dto);
+        var created = await expenses.CreateAsync(Me, request);
+        return Created($"/api/expenses/{created.Id}", created);
     }
 
     [HttpPut("{id:guid}")]
-    public async Task<ActionResult<ExpenseDto>> Update(Guid id, ExpenseRequest request) =>
+    public async Task<ActionResult<ExpenseDto>> Update(Guid id, [FromBody] ExpenseRequest request) =>
         Ok(await expenses.UpdateAsync(Me, id, request));
 
     [HttpDelete("{id:guid}")]
@@ -35,6 +35,6 @@ public class ExpensesController(ExpenseService expenses, SummaryService summary)
     }
 
     [HttpGet("summary")]
-    public async Task<ActionResult<MonthlySummaryDto>> Summary([FromQuery] string? month) =>
+    public async Task<ActionResult<SummaryDto>> Summary([FromQuery] string? month) =>
         Ok(await summary.MonthlyAsync(Me, month));
 }
