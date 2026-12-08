@@ -231,11 +231,10 @@ resource "aws_apprunner_vpc_connector" "main" {
 resource "aws_apprunner_service" "api" {
   service_name = "expense-api-${var.name_suffix}"
 
+  # Public placeholder image: no authentication_configuration (App Runner rejects an access
+  # role for ECR_PUBLIC). The Deployment stage switches the service to the private ECR image.
   source_configuration {
     auto_deployments_enabled = false
-    authentication_configuration {
-      access_role_arn = aws_iam_role.access.arn
-    }
     image_repository {
       image_identifier      = var.placeholder_image
       image_repository_type = "ECR_PUBLIC"
