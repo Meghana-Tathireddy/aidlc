@@ -1,52 +1,67 @@
-import { describe, expect, it } from 'vitest';
-import { validateExpense, validateRejectComment, type ExpenseFormValues } from './validation';
+import { describe, expect, it } from 'vitest'
+import { todayIso, validateDecision, validateExpense, type ExpenseFormValues } from './validation'
 
-const opts = { currencies: ['USD', 'EUR'], categories: ['Meals', 'Travel'], today: '2024-06-15' };
+const currencies = ['USD', 'EUR']
+const categories = ['Travel', 'Meals']
+const today = '2024-06-15'
+
 const valid: ExpenseFormValues = {
-  amount: '12.50',
+  amount: '25.50',
   currency: 'USD',
-  category: 'Meals',
-  expenseDate: '2024-06-15',
-  description: 'Team lunch',
-};
+  category: 'Travel',
+  expenseDate: '2024-06-14',
+  description: 'Taxi',
+}
+
+const check = (over: Partial<ExpenseFormValues>) =>
+  validateExpense({ ...valid, ...over }, currencies, categories, today)
 
 describe('validateExpense', () => {
   it('accepts a valid expense', () => {
-    expect(validateExpense(valid, opts)).toEqual({});
-  });
-
-  it.each([
-    ['', 'Amount is required.'],
-    ['0', 'Amount must be greater than 0.'],
-    ['-3', 'Enter a valid positive amount.'],
-    ['abc', 'Enter a valid positive amount.'],
-    ['1.234', 'Amount can have at most 2 decimal places.'],
-  ])('rejects amount %j', (amount, message) => {
-    expect(validateExpense({ ...valid, amount }, opts).amount).toBe(message);
-  });
-
-  it('rejects unsupported currency and category', () => {
-    const e = validateExpense({ ...valid, currency: 'XXX', category: 'Nope' }, opts);
-    expect(e.currency).toBeDefined();
-    expect(e.category).toBeDefined();
-  });
-
+    expect(check({})).toEqual({})
+  })
+  it('accepts whole numbers and one decimal', () => {
+    expect(check({ amount: '10' })).toEqual({})
+    expect(check({ amount: '10.5' })).toEqual({})
+  })
+  it('rejects zero, negative and non-numeric amounts', () => {
+    expect(check({ amount: '0' }).amount).toBeDefined()
+    expect(check({ amount: '-5' }).amount).toBeDefined()
+    expect(check({ amount: 'abc' }).amount).toBeDefined()
+    expect(check({ amount: '' }).amount).toBeDefined()
+  })
+  it('rejects more than two decimals', () => {
+    expect(check({ amount: '1.234' }).amount).toMatch(/2 decimal/)
+  })
+  it('rejects unknown currency and category', () => {
+    expect(check({ currency: 'XXX' }).currency).toBeDefined()
+    expect(check({ category: 'Nope' }).category).toBeDefined()
+  })
   it('rejects future dates but allows today', () => {
-    expect(validateExpense({ ...valid, expenseDate: '2024-06-16' }, opts).expenseDate).toBe('Date cannot be in the future.');
-    expect(validateExpense({ ...valid, expenseDate: '2024-06-15' }, opts).expenseDate).toBeUndefined();
-  });
+    expect(check({ expenseDate: '2024-06-16' }).expenseDate).toMatch(/future/)
+    expect(check({ expenseDate: today })).toEqual({})
+    expect(check({ expenseDate: '' }).expenseDate).toBeDefined()
+  })
+  it('requires a description of at most 500 characters', () => {
+    expect(check({ description: '   ' }).description).toBeDefined()
+    expect(check({ description: 'x'.repeat(501) }).description).toBeDefined()
+    expect(check({ description: 'x'.repeat(500) })).toEqual({})
+  })
+})
 
-  it('requires a trimmed description up to 500 chars', () => {
-    expect(validateExpense({ ...valid, description: '   ' }, opts).description).toBeDefined();
-    expect(validateExpense({ ...valid, description: 'x'.repeat(501) }, opts).description).toBeDefined();
-    expect(validateExpense({ ...valid, description: 'x'.repeat(500) }, opts).description).toBeUndefined();
-  });
-});
+describe('validateDecision', () => {
+  it('requires a comment on reject only', () => {
+    expect(validateDecision('reject', '  ').comment).toBeDefined()
+    expect(validateDecision('reject', 'No receipt')).toEqual({})
+    expect(validateDecision('approve', '')).toEqual({})
+  })
+  it('limits comment length', () => {
+    expect(validateDecision('approve', 'x'.repeat(1001)).comment).toBeDefined()
+  })
+})
 
-describe('validateRejectComment', () => {
-  it('requires a non-empty comment', () => {
-    expect(validateRejectComment('  ')).not.toBeNull();
-    expect(validateRejectComment('Missing receipt')).toBeNull();
-    expect(validateRejectComment('x'.repeat(1001))).not.toBeNull();
-  });
-});
+describe('todayIso', () => {
+  it('formats a local date', () => {
+    expect(todayIso(new Date(2024, 0, 5))).toBe('2024-01-05')
+  })
+})
