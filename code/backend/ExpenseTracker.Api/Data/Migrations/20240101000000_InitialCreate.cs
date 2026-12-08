@@ -20,10 +20,7 @@ namespace ExpenseTracker.Api.Data.Migrations
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
                 },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Teams", x => x.Id);
-                });
+                constraints: table => { table.PrimaryKey("PK_Teams", x => x.Id); });
 
             migrationBuilder.CreateTable(
                 name: "Users",
@@ -90,7 +87,6 @@ namespace ExpenseTracker.Api.Data.Migrations
 
             migrationBuilder.CreateIndex(name: "IX_Expenses_DecidedByUserId", table: "Expenses", column: "DecidedByUserId");
             migrationBuilder.CreateIndex(name: "IX_Expenses_ResubmittedFromId", table: "Expenses", column: "ResubmittedFromId");
-            migrationBuilder.CreateIndex(name: "IX_Expenses_Status", table: "Expenses", column: "Status");
             migrationBuilder.CreateIndex(name: "IX_Expenses_UserId_ExpenseDate", table: "Expenses", columns: new[] { "UserId", "ExpenseDate" });
             migrationBuilder.CreateIndex(name: "IX_Teams_Name", table: "Teams", column: "Name", unique: true);
             migrationBuilder.CreateIndex(name: "IX_Users_Email", table: "Users", column: "Email", unique: true);
