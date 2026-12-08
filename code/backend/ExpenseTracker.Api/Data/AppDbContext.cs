@@ -11,39 +11,34 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder b)
     {
-        b.Entity<Team>(t =>
+        b.Entity<Team>(e =>
         {
-            t.HasKey(x => x.Id);
-            t.Property(x => x.Name).IsRequired().HasMaxLength(100);
-            t.HasIndex(x => x.Name).IsUnique();
+            e.Property(x => x.Name).HasMaxLength(100).IsRequired();
+            e.HasIndex(x => x.Name).IsUnique();
         });
 
-        b.Entity<User>(u =>
+        b.Entity<User>(e =>
         {
-            u.HasKey(x => x.Id);
-            u.Property(x => x.Email).IsRequired().HasMaxLength(256);
-            u.HasIndex(x => x.Email).IsUnique();
-            u.Property(x => x.PasswordHash).IsRequired();
-            u.Property(x => x.FullName).IsRequired().HasMaxLength(100);
-            u.Property(x => x.Role).HasConversion<string>().HasMaxLength(20);
-            u.HasOne(x => x.Team).WithMany(t => t.Users).HasForeignKey(x => x.TeamId).OnDelete(DeleteBehavior.Restrict);
+            e.Property(x => x.Email).HasMaxLength(256).IsRequired();
+            e.Property(x => x.PasswordHash).IsRequired();
+            e.Property(x => x.FullName).HasMaxLength(100).IsRequired();
+            e.Property(x => x.Role).HasConversion<string>().HasMaxLength(20);
+            e.HasIndex(x => x.Email).IsUnique();
+            e.HasOne(x => x.Team).WithMany().HasForeignKey(x => x.TeamId).OnDelete(DeleteBehavior.Restrict);
         });
 
         b.Entity<Expense>(e =>
         {
-            e.HasKey(x => x.Id);
             e.Property(x => x.Amount).HasColumnType("numeric(18,2)");
-            e.Property(x => x.Currency).IsRequired().HasMaxLength(3);
+            e.Property(x => x.Currency).HasMaxLength(3).IsRequired();
             e.Property(x => x.Category).HasConversion<string>().HasMaxLength(30);
-            e.Property(x => x.ExpenseDate).HasColumnType("date");
-            e.Property(x => x.Description).IsRequired().HasMaxLength(500);
+            e.Property(x => x.Description).HasMaxLength(500).IsRequired();
             e.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
             e.Property(x => x.DecisionComment).HasMaxLength(1000);
+            e.HasIndex(x => new { x.UserId, x.ExpenseDate });
             e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(x => x.DecidedBy).WithMany().HasForeignKey(x => x.DecidedByUserId).OnDelete(DeleteBehavior.Restrict);
-            e.HasOne<Expense>().WithMany().HasForeignKey(x => x.ResubmittedFromId).OnDelete(DeleteBehavior.Restrict);
-            e.HasIndex(x => new { x.UserId, x.ExpenseDate });
-            e.HasIndex(x => x.Status);
+            e.HasOne(x => x.ResubmittedFrom).WithMany().HasForeignKey(x => x.ResubmittedFromId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
