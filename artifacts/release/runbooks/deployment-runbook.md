@@ -1,18 +1,25 @@
-# Deployment Runbook — Expense Tracker (v1)
+# Deployment Runbook - expense tracker (AWS us-east-1)
 
-Cloud: AWS, us-east-1. Provisioned by the release pipeline (GitHub Actions, workflow `aidlc-release-f229f`).
+## Provisioning
+- Pipeline: `aidlc-release-f229f` (GitHub Actions), run 48297345989 - succeeded.
+- Re-run: push a change to `artifacts/release/.aidlc-run-release` on branch `aidlc/expense_tracker`, or use workflow dispatch.
+- Terraform state: S3 bucket set by the pipeline variables; versioned.
 
-## Re-provision
-Run the release workflow (workflow_dispatch) on branch `aidlc/expense_tracker`. Terraform state is in S3; reruns are idempotent.
+## Resources (from resources.json)
+All named `expense-tracker-f229f-<purpose>`; grouped in the Resource Group `aidlc-expense-tracker-f229f`.
+- VPC, two public subnets, internet gateway, route table, app and db security groups
+- RDS PostgreSQL `expense-tracker-f229f-db` (single-AZ)
+- ECR repository `expense-tracker-f229f-app`
+- Secrets Manager: `expense-tracker-f229f-db-connection-ddpbf`, `expense-tracker-f229f-jwt-key-ddpbf`
+- IAM roles: `expense-tracker-f229f-ecr-access-role`, `expense-tracker-f229f-app-role`
+- App Runner VPC connector `expense-tracker-f229f-conn` and service `expense-tracker-f229f-app`
 
-## Key resources
-- App Runner service: `expense-api-f229f` (placeholder image until Deployment)
-- ECR repo: `expense-api-f229f`
-- RDS PostgreSQL: `expense-db-f229f` (single-AZ, private, 7-day backups)
-- Secrets Manager: `expense-db-connection-f229f`, `expense-jwt-key-f229f`
-- Placeholder URL: https://pzpe42cip7.us-east-1.awsapprunner.com
+## Endpoints
+- App URL (placeholder image until Deployment): https://kn9bckdpvg.us-east-1.awsapprunner.com
+- Health: https://kn9bckdpvg.us-east-1.awsapprunner.com/health
 
-## Notes
-- The App Runner service ignores later changes to its source configuration; the Deployment stage switches it to the private ECR image.
-- No alerts are configured; check CloudWatch logs and `/health`.
-- Teardown: `terraform destroy` against the same state. Secrets and ECR are force-deleted; the RDS has no final snapshot.
+## Operations
+- Find everything: AWS console > Resource Groups > `aidlc-expense-tracker-f229f`.
+- Logs: CloudWatch log groups of the App Runner service.
+- Teardown: `terraform destroy` against the same state; secrets have a recovery window.
+- Cost: roughly USD 25-35 per month.
