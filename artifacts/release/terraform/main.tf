@@ -8,14 +8,19 @@ terraform {
   backend "s3" {}
 }
 
-provider "aws" {
-  region = var.region
+locals {
+  name_prefix = "expense-tracker-${var.name_suffix}"
+  tags = {
+    Project       = "expense tracker"
+    aidlc_project = var.name_suffix
+    managed_by    = "aidlc"
+  }
 }
 
-locals {
-  tags = {
-    managed_by    = "aidlc"
-    aidlc_project = var.name_suffix
+provider "aws" {
+  region = var.region
+  default_tags {
+    tags = local.tags
   }
 }
 
@@ -23,17 +28,25 @@ data "aws_availability_zones" "available" {
   state = "available"
 }
 
+# Random part of secret names (Secrets Manager names cannot be reused right after deletion).
+resource "random_string" "secret_suffix" {
+  length  = 5
+  upper   = false
+  special = false
+  numeric = false
+}
+
 # ---------- Network ----------
 resource "aws_vpc" "main" {
   cidr_block           = "10.42.0.0/16"
   enable_dns_hostnames = true
   enable_dns_support   = true
-  tags                 = merge(local.tags, { Name = "expense-vpc-${var.name_suffix}" })
+  tags                 = merge(local.tags, { Name = "${local.name_prefix}-vpc", Purpose = "private network for the app and database" })
 }
 
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
-  tags   = merge(local.tags, { Name = "expense-igw-${var.name_suffix}" })
+  tags   = merge(local.tags, { Name = "${local.name_prefix}-igw", Purpose = "outbound internet" })
 }
 
 resource "aws_route_table" "public" {
@@ -42,7 +55,7 @@ resource "aws_route_table" "public" {
     cidr_block = "0.0.0.0/0"
     gateway_id = aws_internet_gateway.main.id
   }
-  tags = merge(local.tags, { Name = "expense-rt-${var.name_suffix}" })
+  tags = merge(local.tags, { Name = "${local.name_prefix}-public-rt", Purpose = "routes subnets to the internet gateway" })
 }
 
 resource "aws_subnet" "a" {
@@ -50,7 +63,7 @@ resource "aws_subnet" "a" {
   cidr_block              = "10.42.1.0/24"
   availability_zone       = data.aws_availability_zones.available.names[0]
   map_public_ip_on_launch = true
-  tags                    = merge(local.tags, { Name = "expense-subnet-a-${var.name_suffix}" })
+  tags                    = merge(local.tags, { Name = "${local.name_prefix}-public-a", Purpose = "database placement and App Runner connector" })
 }
 
 resource "aws_subnet" "b" {
@@ -58,7 +71,7 @@ resource "aws_subnet" "b" {
   cidr_block              = "10.42.2.0/24"
   availability_zone       = data.aws_availability_zones.available.names[1]
   map_public_ip_on_launch = true
-  tags                    = merge(local.tags, { Name = "expense-subnet-b-${var.name_suffix}" })
+  tags                    = merge(local.tags, { Name = "${local.name_prefix}-public-b", Purpose = "database placement and App Runner connector" })
 }
 
 resource "aws_route_table_association" "a" {
@@ -72,7 +85,7 @@ resource "aws_route_table_association" "b" {
 }
 
 resource "aws_security_group" "apprunner" {
-  name        = "expense-apprunner-sg-${var.name_suffix}"
+  name        = "${local.name_prefix}-app-sg"
   description = "App Runner VPC connector"
   vpc_id      = aws_vpc.main.id
   egress {
@@ -81,11 +94,11 @@ resource "aws_security_group" "apprunner" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-  tags = merge(local.tags, { Name = "expense-apprunner-sg-${var.name_suffix}" })
+  tags = merge(local.tags, { Name = "${local.name_prefix}-app-sg", Purpose = "outbound traffic from the app" })
 }
 
 resource "aws_security_group" "db" {
-  name        = "expense-db-sg-${var.name_suffix}"
+  name        = "${local.name_prefix}-db-sg"
   description = "PostgreSQL from the App Runner connector only"
   vpc_id      = aws_vpc.main.id
   ingress {
@@ -94,14 +107,14 @@ resource "aws_security_group" "db" {
     protocol        = "tcp"
     security_groups = [aws_security_group.apprunner.id]
   }
-  tags = merge(local.tags, { Name = "expense-db-sg-${var.name_suffix}" })
+  tags = merge(local.tags, { Name = "${local.name_prefix}-db-sg", Purpose = "accepts 5432 only from the app security group" })
 }
 
 # ---------- Database ----------
 resource "aws_db_subnet_group" "main" {
-  name       = "expense-db-subnets-${var.name_suffix}"
+  name       = "${local.name_prefix}-db-subnets"
   subnet_ids = [aws_subnet.a.id, aws_subnet.b.id]
-  tags       = local.tags
+  tags       = merge(local.tags, { Name = "${local.name_prefix}-db-subnets", Purpose = "RDS placement" })
 }
 
 resource "random_password" "db" {
@@ -115,7 +128,7 @@ resource "random_password" "jwt" {
 }
 
 resource "aws_db_instance" "main" {
-  identifier                 = "expense-db-${var.name_suffix}"
+  identifier                 = "${local.name_prefix}-db"
   engine                     = "postgres"
   engine_version             = "16"
   instance_class             = var.db_instance_class
@@ -132,14 +145,14 @@ resource "aws_db_instance" "main" {
   skip_final_snapshot        = true
   auto_minor_version_upgrade = true
   apply_immediately          = true
-  tags                       = local.tags
+  tags                       = merge(local.tags, { Name = "${local.name_prefix}-db", Purpose = "expense data" })
 }
 
 # ---------- Secrets ----------
 resource "aws_secretsmanager_secret" "db_connection" {
-  name                    = "expense-db-connection-${var.name_suffix}"
+  name                    = "${local.name_prefix}-db-connection-${random_string.secret_suffix.result}"
   recovery_window_in_days = 0
-  tags                    = local.tags
+  tags                    = merge(local.tags, { Purpose = "database connection string" })
 }
 
 resource "aws_secretsmanager_secret_version" "db_connection" {
@@ -148,9 +161,9 @@ resource "aws_secretsmanager_secret_version" "db_connection" {
 }
 
 resource "aws_secretsmanager_secret" "jwt_key" {
-  name                    = "expense-jwt-key-${var.name_suffix}"
+  name                    = "${local.name_prefix}-jwt-key-${random_string.secret_suffix.result}"
   recovery_window_in_days = 0
-  tags                    = local.tags
+  tags                    = merge(local.tags, { Purpose = "token signing key" })
 }
 
 resource "aws_secretsmanager_secret_version" "jwt_key" {
@@ -160,10 +173,10 @@ resource "aws_secretsmanager_secret_version" "jwt_key" {
 
 # ---------- Registry ----------
 resource "aws_ecr_repository" "api" {
-  name                 = "expense-api-${var.name_suffix}"
+  name                 = "${local.name_prefix}-app"
   image_tag_mutability = "MUTABLE"
   force_delete         = true
-  tags                 = local.tags
+  tags                 = merge(local.tags, { Name = "${local.name_prefix}-app", Purpose = "application image" })
 }
 
 # Copies the public placeholder image into the private repository (runs on the pipeline runner,
@@ -207,9 +220,9 @@ data "aws_iam_policy_document" "tasks_assume" {
 }
 
 resource "aws_iam_role" "access" {
-  name               = "expense-apprunner-access-${var.name_suffix}"
+  name               = "${local.name_prefix}-ecr-access-role"
   assume_role_policy = data.aws_iam_policy_document.build_assume.json
-  tags               = local.tags
+  tags               = merge(local.tags, { Name = "${local.name_prefix}-ecr-access-role", Purpose = "lets App Runner pull from ECR" })
 }
 
 resource "aws_iam_role_policy_attachment" "access_ecr" {
@@ -218,9 +231,9 @@ resource "aws_iam_role_policy_attachment" "access_ecr" {
 }
 
 resource "aws_iam_role" "instance" {
-  name               = "expense-apprunner-instance-${var.name_suffix}"
+  name               = "${local.name_prefix}-app-role"
   assume_role_policy = data.aws_iam_policy_document.tasks_assume.json
-  tags               = local.tags
+  tags               = merge(local.tags, { Name = "${local.name_prefix}-app-role", Purpose = "lets the app read its two secrets" })
 }
 
 data "aws_iam_policy_document" "read_secrets" {
@@ -241,16 +254,14 @@ resource "aws_iam_role_policy" "instance_secrets" {
 
 # ---------- App Runner ----------
 resource "aws_apprunner_vpc_connector" "main" {
-  vpc_connector_name = "expense-vpc-conn-${var.name_suffix}"
+  vpc_connector_name = "${local.name_prefix}-conn"
   subnets            = [aws_subnet.a.id, aws_subnet.b.id]
   security_groups    = [aws_security_group.apprunner.id]
-  tags               = local.tags
+  tags               = merge(local.tags, { Name = "${local.name_prefix}-conn", Purpose = "App Runner to database" })
 }
 
 resource "aws_apprunner_service" "api" {
-  # The service name changed from "expense-api-<suffix>" so Terraform replaces the old service
-  # (it used a public image; App Runner cannot change the repository type in place).
-  service_name = "expense-app-${var.name_suffix}"
+  service_name = "${local.name_prefix}-app"
 
   # Private ECR source from the start (App Runner cannot change the repository type later).
   # It starts on the copied placeholder image; the Deployment stage updates image, port,
@@ -287,7 +298,7 @@ resource "aws_apprunner_service" "api" {
     protocol = "TCP"
   }
 
-  tags = local.tags
+  tags = merge(local.tags, { Name = "${local.name_prefix}-app", Purpose = "API and frontend" })
 
   depends_on = [
     aws_iam_role_policy_attachment.access_ecr,
@@ -301,4 +312,21 @@ resource "aws_apprunner_service" "api" {
       health_check_configuration,
     ]
   }
+}
+
+# ---------- Resource Group ----------
+resource "aws_resourcegroups_group" "project" {
+  name        = "aidlc-expense-tracker-${var.name_suffix}"
+  description = "Resources of the AI-DLC project expense tracker"
+
+  resource_query {
+    query = jsonencode({
+      ResourceTypeFilters = ["AWS::AllSupported"]
+      TagFilters = [
+        { Key = "aidlc_project", Values = [var.name_suffix] }
+      ]
+    })
+  }
+
+  tags = merge(local.tags, { Purpose = "lists every resource of this project in one place" })
 }
