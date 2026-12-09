@@ -2,56 +2,61 @@
   "app_url": {
     "sensitive": false,
     "type": "string",
-    "value": "https://frt5vucwm5.us-east-1.awsapprunner.com"
+    "value": "https://kn9bckdpvg.us-east-1.awsapprunner.com"
   },
   "apprunner_access_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::869588908060:role/expense-apprunner-access-f229f"
+    "value": "arn:aws:iam::869588908060:role/expense-tracker-f229f-ecr-access-role"
   },
   "apprunner_instance_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::869588908060:role/expense-apprunner-instance-f229f"
+    "value": "arn:aws:iam::869588908060:role/expense-tracker-f229f-app-role"
   },
   "apprunner_service_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:apprunner:us-east-1:869588908060:service/expense-app-f229f/27d3b3b59a50488295cc33203b8f0fc7"
+    "value": "arn:aws:apprunner:us-east-1:869588908060:service/expense-tracker-f229f-app/db3125d64b994b0c9b7254b0ddd2bc37"
   },
   "apprunner_service_name": {
     "sensitive": false,
     "type": "string",
-    "value": "expense-app-f229f"
+    "value": "expense-tracker-f229f-app"
   },
   "db_connection_secret_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-db-connection-f229f-IiMrsq"
+    "value": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-tracker-f229f-db-connection-ddpbf-LmE23S"
   },
   "db_host": {
     "sensitive": false,
     "type": "string",
-    "value": "expense-db-f229f.cbqmuee3itpm.us-east-1.rds.amazonaws.com"
+    "value": "expense-tracker-f229f-db.cbqmuee3itpm.us-east-1.rds.amazonaws.com"
   },
   "ecr_repository_name": {
     "sensitive": false,
     "type": "string",
-    "value": "expense-api-f229f"
+    "value": "expense-tracker-f229f-app"
   },
   "ecr_repository_url": {
     "sensitive": false,
     "type": "string",
-    "value": "869588908060.dkr.ecr.us-east-1.amazonaws.com/expense-api-f229f"
+    "value": "869588908060.dkr.ecr.us-east-1.amazonaws.com/expense-tracker-f229f-app"
   },
   "health_check_url": {
     "sensitive": false,
     "type": "string",
-    "value": "https://frt5vucwm5.us-east-1.awsapprunner.com/health"
+    "value": "https://kn9bckdpvg.us-east-1.awsapprunner.com/health"
   },
   "jwt_key_secret_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-jwt-key-f229f-9kWLOq"
+    "value": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-tracker-f229f-jwt-key-ddpbf-ooNBZU"
+  },
+  "resource_group_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "aidlc-expense-tracker-f229f"
   }
 }

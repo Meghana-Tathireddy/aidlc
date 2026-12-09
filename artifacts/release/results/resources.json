@@ -1,0 +1,138 @@
+[
+  {
+    "type": "aws_apprunner_service",
+    "address": "aws_apprunner_service.api",
+    "name": "expense-tracker-f229f-app",
+    "purpose": "API and frontend",
+    "id": "arn:aws:apprunner:us-east-1:869588908060:service/expense-tracker-f229f-app/db3125d64b994b0c9b7254b0ddd2bc37",
+    "arn": "arn:aws:apprunner:us-east-1:869588908060:service/expense-tracker-f229f-app/db3125d64b994b0c9b7254b0ddd2bc37"
+  },
+  {
+    "type": "aws_apprunner_vpc_connector",
+    "address": "aws_apprunner_vpc_connector.main",
+    "name": "expense-tracker-f229f-conn",
+    "purpose": "App Runner to database",
+    "id": "arn:aws:apprunner:us-east-1:869588908060:vpcconnector/expense-tracker-f229f-conn/1/7ce95fdd63434c528de0cc00f95c9d2b",
+    "arn": "arn:aws:apprunner:us-east-1:869588908060:vpcconnector/expense-tracker-f229f-conn/1/7ce95fdd63434c528de0cc00f95c9d2b"
+  },
+  {
+    "type": "aws_db_instance",
+    "address": "aws_db_instance.main",
+    "name": "expense-tracker-f229f-db",
+    "purpose": "expense data",
+    "id": "db-WFMOSHPVXOQJKX2GOACDZWFMGA",
+    "arn": "arn:aws:rds:us-east-1:869588908060:db:expense-tracker-f229f-db"
+  },
+  {
+    "type": "aws_db_subnet_group",
+    "address": "aws_db_subnet_group.main",
+    "name": "expense-tracker-f229f-db-subnets",
+    "purpose": "RDS placement",
+    "id": "expense-tracker-f229f-db-subnets",
+    "arn": "arn:aws:rds:us-east-1:869588908060:subgrp:expense-tracker-f229f-db-subnets"
+  },
+  {
+    "type": "aws_ecr_repository",
+    "address": "aws_ecr_repository.api",
+    "name": "expense-tracker-f229f-app",
+    "purpose": "application image",
+    "id": "expense-tracker-f229f-app",
+    "arn": "arn:aws:ecr:us-east-1:869588908060:repository/expense-tracker-f229f-app"
+  },
+  {
+    "type": "aws_iam_role",
+    "address": "aws_iam_role.access",
+    "name": "expense-tracker-f229f-ecr-access-role",
+    "purpose": "lets App Runner pull from ECR",
+    "id": "expense-tracker-f229f-ecr-access-role",
+    "arn": "arn:aws:iam::869588908060:role/expense-tracker-f229f-ecr-access-role"
+  },
+  {
+    "type": "aws_iam_role",
+    "address": "aws_iam_role.instance",
+    "name": "expense-tracker-f229f-app-role",
+    "purpose": "lets the app read its two secrets",
+    "id": "expense-tracker-f229f-app-role",
+    "arn": "arn:aws:iam::869588908060:role/expense-tracker-f229f-app-role"
+  },
+  {
+    "type": "aws_internet_gateway",
+    "address": "aws_internet_gateway.main",
+    "name": "expense-tracker-f229f-igw",
+    "purpose": "outbound internet",
+    "id": "igw-00426dc82aa56948c",
+    "arn": "arn:aws:ec2:us-east-1:869588908060:internet-gateway/igw-00426dc82aa56948c"
+  },
+  {
+    "type": "aws_resourcegroups_group",
+    "address": "aws_resourcegroups_group.project",
+    "name": "aidlc-expense-tracker-f229f",
+    "purpose": "lists every resource of this project in one place",
+    "id": "aidlc-expense-tracker-f229f",
+    "arn": "arn:aws:resource-groups:us-east-1:869588908060:group/aidlc-expense-tracker-f229f"
+  },
+  {
+    "type": "aws_route_table",
+    "address": "aws_route_table.public",
+    "name": "expense-tracker-f229f-public-rt",
+    "purpose": "routes subnets to the internet gateway",
+    "id": "rtb-08bfb00ac7c9ceb1a",
+    "arn": "arn:aws:ec2:us-east-1:869588908060:route-table/rtb-08bfb00ac7c9ceb1a"
+  },
+  {
+    "type": "aws_secretsmanager_secret",
+    "address": "aws_secretsmanager_secret.db_connection",
+    "name": "expense-tracker-f229f-db-connection-ddpbf",
+    "purpose": "database connection string",
+    "id": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-tracker-f229f-db-connection-ddpbf-LmE23S",
+    "arn": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-tracker-f229f-db-connection-ddpbf-LmE23S"
+  },
+  {
+    "type": "aws_secretsmanager_secret",
+    "address": "aws_secretsmanager_secret.jwt_key",
+    "name": "expense-tracker-f229f-jwt-key-ddpbf",
+    "purpose": "token signing key",
+    "id": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-tracker-f229f-jwt-key-ddpbf-ooNBZU",
+    "arn": "arn:aws:secretsmanager:us-east-1:869588908060:secret:expense-tracker-f229f-jwt-key-ddpbf-ooNBZU"
+  },
+  {
+    "type": "aws_security_group",
+    "address": "aws_security_group.apprunner",
+    "name": "expense-tracker-f229f-app-sg",
+    "purpose": "outbound traffic from the app",
+    "id": "sg-09e6fd872563de7b8",
+    "arn": "arn:aws:ec2:us-east-1:869588908060:security-group/sg-09e6fd872563de7b8"
+  },
+  {
+    "type": "aws_security_group",
+    "address": "aws_security_group.db",
+    "name": "expense-tracker-f229f-db-sg",
+    "purpose": "accepts 5432 only from the app security group",
+    "id": "sg-0949b8fb5e937deee",
+    "arn": "arn:aws:ec2:us-east-1:869588908060:security-group/sg-0949b8fb5e937deee"
+  },
+  {
+    "type": "aws_subnet",
+    "address": "aws_subnet.a",
+    "name": "expense-tracker-f229f-public-a",
+    "purpose": "database placement and App Runner connector",
+    "id": "subnet-0bb38843556a49333",
+    "arn": "arn:aws:ec2:us-east-1:869588908060:subnet/subnet-0bb38843556a49333"
+  },
+  {
+    "type": "aws_subnet",
+    "address": "aws_subnet.b",
+    "name": "expense-tracker-f229f-public-b",
+    "purpose": "database placement and App Runner connector",
+    "id": "subnet-0a88e179939211d20",
+    "arn": "arn:aws:ec2:us-east-1:869588908060:subnet/subnet-0a88e179939211d20"
+  },
+  {
+    "type": "aws_vpc",
+    "address": "aws_vpc.main",
+    "name": "expense-tracker-f229f-vpc",
+    "purpose": "private network for the app and database",
+    "id": "vpc-009e1df05b990f593",
+    "arn": "arn:aws:ec2:us-east-1:869588908060:vpc/vpc-009e1df05b990f593"
+  }
+]
