@@ -1,7 +1,7 @@
 {
-  "app_url": "https://frt5vucwm5.us-east-1.awsapprunner.com",
-  "health_check_url": "https://frt5vucwm5.us-east-1.awsapprunner.com/health",
+  "app_url": "https://kn9bckdpvg.us-east-1.awsapprunner.com",
+  "health_check_url": "https://kn9bckdpvg.us-east-1.awsapprunner.com/health",
   "http_code": "200",
   "healthy": true,
-  "checked_at": "2026-12-08T12:48:37Z"
+  "checked_at": "2026-12-09T12:13:48Z"
 }
