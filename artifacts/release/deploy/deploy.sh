@@ -15,8 +15,7 @@ REGISTRY="${ECR_URL%%/*}"
 echo "[1/5] Copying code/ to a temporary build directory"
 BUILD_DIR="$(mktemp -d)"
 trap 'rm -rf "$BUILD_DIR"' EXIT
-tar -C "$WORKSPACE/code" --exclude='node_modules' --exclude='bin' --exclude='obj' \
-    --exclude='dist' --exclude='.git' -cf - . | tar -C "$BUILD_DIR" -xf -
+tar -C "$WORKSPACE/code" --exclude='node_modules' --exclude='bin' --exclude='obj'     --exclude='dist' --exclude='.git' -cf - . | tar -C "$BUILD_DIR" -xf -
 
 echo "[2/5] Building the image (tag $SHA)"
 docker build -t "$ECR_URL:$SHA" -t "$ECR_URL:latest" "$BUILD_DIR"
@@ -29,8 +28,7 @@ docker push "$ECR_URL:latest" >/dev/null
 wait_idle() {
   local status
   for _ in $(seq 1 60); do
-    status="$(aws apprunner describe-service --service-arn "$SERVICE_ARN" --region "$REGION" \
-      --query 'Service.Status' --output text)"
+    status="$(aws apprunner describe-service --service-arn "$SERVICE_ARN" --region "$REGION"       --query 'Service.Status' --output text)"
     case "$status" in
       RUNNING) return 0 ;;
       CREATE_FAILED|DELETE_FAILED|DELETED|PAUSED) echo "App Runner service is $status"; return 1 ;;
@@ -45,12 +43,7 @@ echo "[4/5] Waiting for App Runner to be ready for an update"
 wait_idle
 
 echo "[5/5] Pointing App Runner at the new image"
-SOURCE="$(jq -n \
-  --arg image "$ECR_URL:$SHA" \
-  --arg role "$ACCESS_ROLE_ARN" \
-  --arg db "$DB_SECRET_ARN" \
-  --arg jwt "$JWT_SECRET_ARN" \
-  '{
+SOURCE="$(jq -n   --arg image "$ECR_URL:$SHA"   --arg role "$ACCESS_ROLE_ARN"   --arg db "$DB_SECRET_ARN"   --arg jwt "$JWT_SECRET_ARN"   '{
     AuthenticationConfiguration: { AccessRoleArn: $role },
     AutoDeploymentsEnabled: false,
     ImageRepository: {
@@ -70,12 +63,7 @@ SOURCE="$(jq -n \
     }
   }')"
 
-aws apprunner update-service \
-  --service-arn "$SERVICE_ARN" \
-  --region "$REGION" \
-  --source-configuration "$SOURCE" \
-  --health-check-configuration 'Protocol=HTTP,Path=/health,Interval=10,Timeout=5,HealthyThreshold=1,UnhealthyThreshold=5' \
-  --query 'OperationId' --output text >/dev/null
+aws apprunner update-service   --service-arn "$SERVICE_ARN"   --region "$REGION"   --source-configuration "$SOURCE"   --health-check-configuration 'Protocol=HTTP,Path=/health,Interval=10,Timeout=5,HealthyThreshold=1,UnhealthyThreshold=5'   --query 'OperationId' --output text >/dev/null
 
 # Give App Runner a moment to start the operation, then wait for it to finish.
 sleep 15
