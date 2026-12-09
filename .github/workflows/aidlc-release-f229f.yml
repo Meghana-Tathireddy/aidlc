@@ -55,12 +55,10 @@ jobs:
             if [ "$AIDLC_REGION" = "us-east-1" ]; then
               aws s3api create-bucket --bucket "$AIDLC_TFSTATE_BUCKET" --region us-east-1
             else
-              aws s3api create-bucket --bucket "$AIDLC_TFSTATE_BUCKET" --region "$AIDLC_REGION" \
-                --create-bucket-configuration LocationConstraint="$AIDLC_REGION"
+              aws s3api create-bucket --bucket "$AIDLC_TFSTATE_BUCKET" --region "$AIDLC_REGION"                 --create-bucket-configuration LocationConstraint="$AIDLC_REGION"
             fi
             aws s3api put-bucket-versioning --bucket "$AIDLC_TFSTATE_BUCKET" --versioning-configuration Status=Enabled
-            aws s3api put-public-access-block --bucket "$AIDLC_TFSTATE_BUCKET" \
-              --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+            aws s3api put-public-access-block --bucket "$AIDLC_TFSTATE_BUCKET"               --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
           fi
 
       - name: Terraform init, plan and apply
@@ -70,10 +68,7 @@ jobs:
           export AWS_DEFAULT_REGION="$AIDLC_REGION" AWS_REGION="$AIDLC_REGION"
           export TF_VAR_region="$AIDLC_REGION" TF_VAR_name_suffix="$AIDLC_NAME_SUFFIX" TF_IN_AUTOMATION=1
           cd /tmp/aidlc-tf
-          terraform init -input=false \
-            -backend-config="bucket=$AIDLC_TFSTATE_BUCKET" \
-            -backend-config="key=$AIDLC_TFSTATE_KEY" \
-            -backend-config="region=$AIDLC_REGION"
+          terraform init -input=false             -backend-config="bucket=$AIDLC_TFSTATE_BUCKET"             -backend-config="key=$AIDLC_TFSTATE_KEY"             -backend-config="region=$AIDLC_REGION"
           terraform validate -no-color
           terraform plan -input=false -no-color -out=tfplan
           terraform show -no-color tfplan > /tmp/aidlc-tf/plan.txt
@@ -88,8 +83,8 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/artifacts/release/results"
           cp /tmp/aidlc-tf/plan.txt "$GITHUB_WORKSPACE/artifacts/release/results/terraform-plan.txt"
           # Outputs marked sensitive are left out: the branch is not a secret store.
-          (cd /tmp/aidlc-tf && terraform output -json) | jq 'with_entries(select(.value.sensitive | not))' \
-            > "$GITHUB_WORKSPACE/artifacts/release/results/terraform-outputs.json"
+          (cd /tmp/aidlc-tf && terraform output -json) | jq 'with_entries(select(.value.sensitive | not))'             > "$GITHUB_WORKSPACE/artifacts/release/results/terraform-outputs.json"
+          (cd /tmp/aidlc-tf && terraform show -json) | jq '[(.values.root_module // {}) | recurse(.child_modules[]?) | .resources[]? | select(.mode == "managed" and (.type | startswith("aws_")) and ((.values // {}) | has("tags"))) | (.values.tags_all // .values.tags // {}) as $t | {type, address, name: ($t.Name // .values.identifier // .values.name // .values.bucket // .values.function_name // .values.service_name // .values.id // ""), purpose: ($t.Purpose // ""), id: (.values.id // ""), arn: (.values.arn // "")}]'             > "$GITHUB_WORKSPACE/artifacts/release/results/resources.json"             || echo "[]" > "$GITHUB_WORKSPACE/artifacts/release/results/resources.json"
           cd "$GITHUB_WORKSPACE"
           git config user.email "aidlc-ci@pipeline"
           git config user.name "AIDLC CI"
@@ -135,10 +130,7 @@ jobs:
           done
           HEALTHY=false; case "$CODE" in 2*|3*) HEALTHY=true;; esac
           mkdir -p "$GITHUB_WORKSPACE/artifacts/release/results"
-          jq -n --arg url "$APP_URL" --arg health "$HEALTH_URL" --arg code "$CODE" --argjson healthy "$HEALTHY" \
-            --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            '{app_url: $url, health_check_url: $health, http_code: $code, healthy: $healthy, checked_at: $at}' \
-            > "$GITHUB_WORKSPACE/artifacts/release/results/deployment-result.json"
+          jq -n --arg url "$APP_URL" --arg health "$HEALTH_URL" --arg code "$CODE" --argjson healthy "$HEALTHY"             --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"             '{app_url: $url, health_check_url: $health, http_code: $code, healthy: $healthy, checked_at: $at}'             > "$GITHUB_WORKSPACE/artifacts/release/results/deployment-result.json"
           cat "$GITHUB_WORKSPACE/artifacts/release/results/deployment-result.json"
           if [ "$HEALTHY" != true ]; then echo "##[error]The application did not answer at $HEALTH_URL (last HTTP $CODE)."; exit 1; fi
 
