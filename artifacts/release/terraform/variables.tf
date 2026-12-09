@@ -23,5 +23,5 @@ variable "db_allocated_storage" {
 variable "placeholder_image" {
   type        = string
   default     = "public.ecr.aws/aws-containers/hello-app-runner:latest"
-  description = "Public image App Runner starts with until the Deployment stage pushes the real one."
+  description = "Public image copied into the private registry so App Runner can start before the real image is deployed."
 }
