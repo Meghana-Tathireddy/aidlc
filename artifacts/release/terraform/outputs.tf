@@ -43,3 +43,7 @@ output "jwt_key_secret_arn" {
 output "db_host" {
   value = aws_db_instance.main.address
 }
+
+output "resource_group_name" {
+  value = aws_resourcegroups_group.project.name
+}
